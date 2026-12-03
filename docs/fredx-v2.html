@@ -10,15 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="FRedX 2027 | Professional Speaker Experience with Forbes Riley">
 <meta property="og:description" content="Arrive a stranger. Take the stage. Leave a star. Three days with Forbes Riley: coaching, your filmed talk on YouTube, the award show, the Lip Sync Extravaganza and a branding shoot with Joshua Self. January 28–30, 2027, St. Petersburg, Florida.">
-<meta property="og:image" content="https://site.forbesrileyhq.com/img/fredx/forbes-lights.webp?v=318314">
+<meta property="og:image" content="https://site.forbesrileyhq.com/img/fredx/forbes-lights.webp?v=320496">
 <meta property="og:url" content="https://site.forbesrileyhq.com/fredx-v2.html">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/webp" href="img/fredx/badge.webp?v=318314">
+<link rel="icon" type="image/webp" href="img/fredx/badge.webp?v=320496">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/fredx/forbes-lights.webp?v=318314">
+<link rel="preload" as="image" href="img/fredx/forbes-lights.webp?v=320496">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Event","name":"FRedX 2027 with Forbes & Makenna Riley","description":"A three-day stage experience hosted by Forbes Riley and Makenna Riley: speaker coaching, your talk filmed on three cameras in front of a live and virtual audience and published on YouTube, the FRedX award ceremony and Lip Sync Extravaganza, and a branding photo shoot with photographer Joshua Self.","startDate":"2027-01-28","endDate":"2027-01-30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Forbes Riley Studios","address":{"@type":"PostalAddress","streetAddress":"3158 24th Ave North","addressLocality":"St. Petersburg","addressRegion":"FL","addressCountry":"US"}},"image":["https://site.forbesrileyhq.com/img/fredx/forbes-lights.webp?v=318314"],"organizer":{"@type":"Organization","name":"Forbes Riley Media","url":"https://www.forbesriley.com"},"performer":[{"@type":"Person","name":"Forbes Riley"},{"@type":"Person","name":"Makenna Riley"}],"offers":{"@type":"Offer","price":"2997","priceCurrency":"USD","availability":"https://schema.org/LimitedAvailability","url":"https://site.forbesrileyhq.com/fredx-v2.html#enroll"},"maximumAttendeeCapacity":30}
+{"@context":"https://schema.org","@type":"Event","name":"FRedX 2027 with Forbes & Makenna Riley","description":"A three-day stage experience hosted by Forbes Riley and Makenna Riley: speaker coaching, your talk filmed on three cameras in front of a live and virtual audience and published on YouTube, the FRedX award ceremony and Lip Sync Extravaganza, and a branding photo shoot with photographer Joshua Self.","startDate":"2027-01-28","endDate":"2027-01-30","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Forbes Riley Studios","address":{"@type":"PostalAddress","streetAddress":"3158 24th Ave North","addressLocality":"St. Petersburg","addressRegion":"FL","addressCountry":"US"}},"image":["https://site.forbesrileyhq.com/img/fredx/forbes-lights.webp?v=320496"],"organizer":{"@type":"Organization","name":"Forbes Riley Media","url":"https://www.forbesriley.com"},"performer":[{"@type":"Person","name":"Forbes Riley"},{"@type":"Person","name":"Makenna Riley"}],"offers":{"@type":"Offer","price":"2997","priceCurrency":"USD","availability":"https://schema.org/LimitedAvailability","url":"https://site.forbesrileyhq.com/fredx-v2.html#enroll"},"maximumAttendeeCapacity":30}
 </script>
 <style>
 :root{color-scheme:only light;--bk:#090909;--bk2:#101010;--red:#A80D25;--gold:#D8B46C;--gold2:#EBD39A;--ivory:#F5F1E8;--wh:#fff;--soft:#B9B3A6;--line:rgba(216,180,108,.22);--r:6px}
@@ -295,12 +295,59 @@ footer a{color:var(--soft);text-decoration:none}
 .shoot .bacap{margin-top:12px;font-size:13px;color:var(--soft);text-align:center}
 @media(max-width:820px){.shoot .grid{grid-template-columns:1fr}}
 .ticket .cadence{margin-top:18px;font-size:14px;color:var(--soft)}
+
+/* day by day */
+.days .cal{display:grid;grid-template-columns:.7fr 1fr 1fr 1fr .7fr;gap:12px;margin-top:40px}
+.dayt{position:relative;text-align:left;background:var(--bk2);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px 20px;color:var(--wh);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:170px;transition:transform .3s,border-color .3s,background .3s}
+.dayt b{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dayt span{font-size:18px;font-weight:700;line-height:1.2}
+.dayt small{font-size:13px;color:var(--soft);margin-top:auto}
+.dayt small i{font-style:normal;color:var(--gold);font-weight:700}
+.dayt em{position:absolute;right:14px;top:14px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#111;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:6px 10px;border-radius:999px}
+.dayt:not(.quiet):hover{transform:translateY(-4px);border-color:rgba(216,180,108,.6)}
+.dayt.on{background:linear-gradient(180deg,rgba(216,180,108,.2),rgba(216,180,108,.06));border-color:var(--gold);box-shadow:0 0 50px rgba(216,180,108,.18)}
+.dayt.on em{background:#111;color:var(--gold);border:1px solid var(--gold)}
+.dayt.on em:before{content:"Opened · "}
+.dayt.quiet{cursor:default}
+.dayt.pic{overflow:hidden}
+.dayt.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:0}
+.dayt.pic b,.dayt.pic span,.dayt.pic small{position:relative;z-index:1}
+.dayt.pic:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.85));z-index:0}
+.dayp{margin-top:14px}
+.dp{display:none;background:var(--bk2);border:1px solid var(--gold);border-radius:var(--r);overflow:hidden;grid-template-columns:.9fr 1.1fr;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.dp.on{display:grid;animation:unfold .7s cubic-bezier(.2,.9,.3,1);transform-origin:50% 0}
+.dp .mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:100%;min-height:560px}
+.dp .mos img{width:100%;height:100%;object-fit:cover;min-height:0}
+.dp .mos .big{grid-column:1/3;grid-row:1}
+.dp .mos img:nth-child(2),.dp .mos .vmini{grid-row:2}
+.dp .mos .vmini{position:relative;background:#000;min-height:0}
+.dp .mos .vmini img{position:absolute;inset:0}
+.dp .mos .vmini iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dp .mos .vmini .play{width:52px;height:52px}
+.dp .mos .vmini .vbtn .lbl{left:10px;right:auto;background:var(--red)}
+.dp .tx{padding:30px 32px 26px;display:flex;flex-direction:column;gap:18px;min-height:560px}
+.dp .when{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.dp h3{font-size:clamp(24px,2.6vw,32px);color:var(--wh)}
+.dp .blk{display:flex;flex-direction:column;gap:8px}
+.dp .blk .lbl{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;position:static;background:none;padding:0}
+.dp .blk .lbl:after{content:"";flex:1;height:1px;background:rgba(216,180,108,.25)}
+.dp ul{list-style:none;display:grid;gap:8px}
+.dp li{font-size:clamp(16px,1.35vw,18px);line-height:1.35;padding-left:34px;position:relative;color:var(--ivory);opacity:0;transform:translateX(-10px);animation:popli .45s cubic-bezier(.2,.9,.3,1) forwards}
+.dp.on li:nth-child(1){animation-delay:.1s}.dp.on li:nth-child(2){animation-delay:.2s}.dp.on li:nth-child(3){animation-delay:.3s}.dp.on li:nth-child(4){animation-delay:.4s}
+.dp li:before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.dp li:after{content:"";position:absolute;left:8px;top:6px;width:5px;height:11px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.dp .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.dp .pill2{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 13px;border-radius:999px}
+@keyframes popli{to{opacity:1;transform:none}}
+@keyframes unfold{0%{opacity:0;transform:perspective(900px) rotateX(-18deg) scaleY(.85)}100%{opacity:1;transform:none}}
+@media(max-width:900px){.days .cal{grid-template-columns:1fr 1fr}.dayt.quiet{display:none}.dp.on{grid-template-columns:1fr}.dp .mos{height:auto;min-height:0;grid-template-rows:200px 120px}.dp .tx{min-height:0}}
+@media(max-width:480px){.days .cal{grid-template-columns:1fr}.dayt{min-height:0}}
 </style>
 </head>
 <body>
 
 <div class="bar"><div class="wrap">
-<a href="#top" class="brand"><img src="img/fredx/badge.webp?v=318314" alt="" width="36" height="36"><span>FRedX<small>The speaker experience</small></span></a>
+<a href="#top" class="brand"><img src="img/fredx/badge.webp?v=320496" alt="" width="36" height="36"><span>FRedX<small>The speaker experience</small></span></a>
 <div class="mid"><span>January 28–30, 2027</span><span>St. Petersburg, Florida</span><span>Limited to 30 participants</span></div>
 <a class="btn" href="#enroll" data-track="cta_bar">I’m ready to take the stage</a>
 </div></div>
@@ -308,7 +355,7 @@ footer a{color:var(--soft);text-decoration:none}
 <main id="top">
 
 <section class="hero">
-<div class="bg"><img src="img/fredx/forbes-lights.webp?v=318314" alt="Forbes Riley on the FRedX stage with the audience holding up lights" width="1600" height="880" fetchpriority="high"></div>
+<div class="bg"><img src="img/fredx/forbes-lights.webp?v=320496" alt="Forbes Riley on the FRedX stage with the audience holding up lights" width="1600" height="880" fetchpriority="high"></div>
 <div class="wrap">
 <div>
 <p class="eyebrow">An exclusive three-day speaker experience with Forbes &amp; Makenna Riley</p>
@@ -317,7 +364,7 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="cta"><a class="btn" href="#enroll" data-track="cta_hero">I’m ready to take the stage</a><a class="btn ghost" href="#trailer" data-track="cta_watch">Watch the FRedX experience</a></div>
 <div class="meta"><span><i></i>January 28–30, 2027</span><span>Forbes Riley Studios, St. Petersburg, Florida</span><span>Limited to 30 participants</span></div>
 </div>
-<img class="logo" src="img/fredx/logo3d.webp?v=318314" alt="FRedX" width="520" height="194">
+<img class="logo" src="img/fredx/logo3d.webp?v=320496" alt="FRedX" width="520" height="194">
 </div>
 </section>
 
@@ -331,14 +378,14 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="cred"><b>40,000+</b><span>entrepreneurs reached through The Forbes Factor, where Makenna is a partner</span></div>
 <div class="cred"><b>$10M</b><span>in sales recognised with the Two Comma Club X award, earned together</span></div>
 </div>
-<div class="nets"><p>Forbes has appeared on</p><img src="img/fredx/networks.webp?v=318314" alt="NBC, CBS, Fox Business, Shark Tank, QVC, HSN, ESPN, TLC and ABC" loading="lazy" width="1800" height="144"></div>
+<div class="nets"><p>Forbes has appeared on</p><img src="img/fredx/networks.webp?v=320496" alt="NBC, CBS, Fox Business, Shark Tank, QVC, HSN, ESPN, TLC and ABC" loading="lazy" width="1800" height="144"></div>
 </div>
-<figure class="rv"><img src="img/fredx/comma-club.webp?v=318314" alt="Forbes and Makenna Riley receiving the Two Comma Club X award" loading="lazy" width="1200" height="628"><figcaption>Forbes and Makenna Riley, Two Comma Club X award</figcaption></figure>
+<figure class="rv"><img src="img/fredx/comma-club.webp?v=320496" alt="Forbes and Makenna Riley receiving the Two Comma Club X award" loading="lazy" width="1200" height="628"><figcaption>Forbes and Makenna Riley, Two Comma Club X award</figcaption></figure>
 </div>
 <div class="stages rv">
-<img src="img/fredx/onstage-2.webp?v=318314" alt="Forbes Riley on a keynote stage in front of a packed audience" loading="lazy" width="1000" height="500">
-<img src="img/fredx/crowd-wide.webp?v=318314" alt="Forbes Riley centre stage with a full room, arms up" loading="lazy" width="1000" height="360">
-<img src="img/fredx/d1-b.webp?v=318314" alt="Forbes Riley coaching a speaker on the FRedX stage" loading="lazy" width="1000" height="750">
+<img src="img/fredx/onstage-2.webp?v=320496" alt="Forbes Riley on a keynote stage in front of a packed audience" loading="lazy" width="1000" height="500">
+<img src="img/fredx/crowd-wide.webp?v=320496" alt="Forbes Riley centre stage with a full room, arms up" loading="lazy" width="1000" height="360">
+<img src="img/fredx/d1-b.webp?v=320496" alt="Forbes Riley coaching a speaker on the FRedX stage" loading="lazy" width="1000" height="750">
 </div>
 <p class="stagecap rv">Real stages, real rooms. On Thursday, that coaching is pointed at you.</p>
 </div>
@@ -355,16 +402,16 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="wrap">
 <div class="center rv"><p class="eyebrow">How three days work</p><h2>Walk In a Stranger. Walk Out a Star.</h2><p class="lead">FRedX is built like a show, not a seminar. Every day has one job, and each one builds on the last.</p></div>
 <div class="steps rv">
-<div class="step"><img src="img/fredx/stage-coach.webp?v=318314" alt="Forbes Riley coaching a speaker on stage" loading="lazy" width="1158" height="619"><div class="tx"><p class="d">Thursday · Day 1</p><h3>You get coached.</h3><p>Forbes trains you the way she trains the pros: your hook, your story, your close, your presence.</p></div></div>
-<div class="step"><img src="img/fredx/onstage-1.webp?v=318314" alt="A FRedX speaker on stage with the microphone" loading="lazy" width="1000" height="470"><div class="tx"><p class="d">Friday · Day 2</p><h3>You are the star.</h3><p>Your talk, on the FRedX stage, filmed on three cameras, live to the room and to the virtual audience worldwide.</p></div></div>
-<div class="step"><img src="img/fredx/boas.webp?v=318314" alt="Forbes and Makenna in feather boas at the Lip Sync Extravaganza" loading="lazy" width="900" height="600"><div class="tx"><p class="d red">Friday · The Night</p><h3>You become a rockstar.</h3><p>The glamorous FRedX award ceremony, then the Lip Sync Extravaganza. Nobody leaves early.</p></div></div>
-<div class="step"><img src="img/fredx/d3-b.webp?v=318314" alt="A FRedX attendee in a gown at the award show" loading="lazy" width="750" height="1000"><div class="tx"><p class="d">Saturday · Day 3</p><h3>You get the shoot.</h3><p>A full branding photo shoot with award-winning photographer Joshua Self. Hair, makeup, the works.</p></div></div>
+<div class="step"><img src="img/fredx/stage-coach.webp?v=320496" alt="Forbes Riley coaching a speaker on stage" loading="lazy" width="1158" height="619"><div class="tx"><p class="d">Thursday · Day 1</p><h3>You get coached.</h3><p>Forbes trains you the way she trains the pros: your hook, your story, your close, your presence.</p></div></div>
+<div class="step"><img src="img/fredx/onstage-1.webp?v=320496" alt="A FRedX speaker on stage with the microphone" loading="lazy" width="1000" height="470"><div class="tx"><p class="d">Friday · Day 2</p><h3>You are the star.</h3><p>Your talk, on the FRedX stage, filmed on three cameras, live to the room and to the virtual audience worldwide.</p></div></div>
+<div class="step"><img src="img/fredx/boas.webp?v=320496" alt="Forbes and Makenna in feather boas at the Lip Sync Extravaganza" loading="lazy" width="900" height="600"><div class="tx"><p class="d red">Friday · The Night</p><h3>You become a rockstar.</h3><p>The glamorous FRedX award ceremony, then the Lip Sync Extravaganza. Nobody leaves early.</p></div></div>
+<div class="step"><img src="img/fredx/d3-b.webp?v=320496" alt="A FRedX attendee in a gown at the award show" loading="lazy" width="750" height="1000"><div class="tx"><p class="d">Saturday · Day 3</p><h3>You get the shoot.</h3><p>A full branding photo shoot with award-winning photographer Joshua Self. Hair, makeup, the works.</p></div></div>
 </div>
 </div>
 </section>
 <section class="story">
 <div class="wrap"><div class="grid">
-<img class="rv" src="img/fredx/forbes-banner.webp?v=318314" alt="Forbes Riley speaking on the FRedX stage" loading="lazy" width="1342" height="628">
+<img class="rv" src="img/fredx/forbes-banner.webp?v=320496" alt="Forbes Riley speaking on the FRedX stage" loading="lazy" width="1342" height="628">
 <div class="rv">
 <p class="eyebrow">From Forbes</p>
 <h2>The World’s Best-Kept Secret Shouldn’t Be You.</h2>
@@ -389,15 +436,15 @@ footer a{color:var(--soft);text-decoration:none}
 <div><p class="n">01</p><h3>Your talk, filmed on three cameras and published on YouTube</h3><p>Your talk, delivered to the live room and streamed to the FRedX virtual audience around the world, filmed on three cameras and professionally edited. Then published on Forbes Riley’s YouTube channel and the FRedX channel for exposure, credibility and visibility. The piece an event planner asks for and most speakers never have.</p><span class="when">Delivered after the event, on two channels</span></div>
 </div>
 <div class="item rv">
-<div class="media"><img src="img/fredx/d3-a.webp?v=318314" alt="A branding portrait on the FRedX stage" loading="lazy" width="1400" height="1050"></div>
+<div class="media"><img src="img/fredx/d3-a.webp?v=320496" alt="A branding portrait on the FRedX stage" loading="lazy" width="1400" height="1050"></div>
 <div><p class="n">02</p><h3>Professional branding photography with Joshua Self</h3><p>A dedicated shoot with award-winning photographer Joshua Self, a professional makeup artist, studio lighting and posing direction, so your website, socials, book and speaker page finally look like the leader you are.</p><span class="when">Delivered after the event</span></div>
 </div>
 <div class="item rv">
-<div class="media"><img src="img/fredx/d1-b.webp?v=318314" alt="Forbes Riley coaching on the FRedX stage" loading="lazy" width="1000" height="750"></div>
+<div class="media"><img src="img/fredx/d1-b.webp?v=320496" alt="Forbes Riley coaching on the FRedX stage" loading="lazy" width="1000" height="750"></div>
 <div><p class="n">03</p><h3>A refined five-minute presentation and expert speaker coaching</h3><p>Forbes’ speaker training and live coaching from Forbes and her team, so the talk you film on Friday is sharper, clearer and more you than the one you walked in with.</p><span class="when">During the three days</span></div>
 </div>
 <div class="item rv">
-<div class="media"><img src="img/fredx/stage-coach.webp?v=318314" alt="A speaker being coached on the FRedX stage" loading="lazy" width="1158" height="619"></div>
+<div class="media"><img src="img/fredx/stage-coach.webp?v=320496" alt="A speaker being coached on the FRedX stage" loading="lazy" width="1158" height="619"></div>
 <div><p class="n">04</p><h3>Business positioning and strategies for leveraging your message</h3><p>The Pitch Like a Pro formula, Makenna’s session on closing from stage, even when you are told “no pitching”, and the FRedX workbook to take home with every exercise and script in it.</p><span class="when">During the three days, playbook to keep</span></div>
 </div>
 <div class="spokes rv">
@@ -447,23 +494,40 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="wrap">
 <div class="center rv"><p class="eyebrow">Meet your hosts</p><h2>Two Generations. One Mission. Your Success.</h2></div>
 <div class="two">
-<div class="host rv"><img src="img/fredx/forbes-circle.webp?v=318314" alt="Forbes Riley" loading="lazy" width="900" height="791"><div><h3>Forbes Riley</h3><p class="role">International speaker · best-selling author · celebrity TV host · the Queen of Pitch</p><p>Forbes has sold more than $2.5 billion in products on television with her own communication and persuasion methods. Decades on major networks and stages worldwide, and tens of thousands of entrepreneurs taught to unlock their voice, master their message and turn their story into a business asset.</p></div></div>
-<div class="host rv"><img src="img/fredx/makenna-circle.webp?v=318314" alt="Makenna Riley" loading="lazy" width="900" height="791"><div><h3>Makenna Riley</h3><p class="role">Branding and business strategist · CEO, The GSD Company</p><p>Makenna co-founded a seven-figure coaching business at 17, has served more than 5,000 students through The GSD Company and partners with The Forbes Factor. At FRedX she teaches the art of closing from stage, even when you are told “no pitching.”</p></div></div>
+<div class="host rv"><img src="img/fredx/forbes-circle.webp?v=320496" alt="Forbes Riley" loading="lazy" width="900" height="791"><div><h3>Forbes Riley</h3><p class="role">International speaker · best-selling author · celebrity TV host · the Queen of Pitch</p><p>Forbes has sold more than $2.5 billion in products on television with her own communication and persuasion methods. Decades on major networks and stages worldwide, and tens of thousands of entrepreneurs taught to unlock their voice, master their message and turn their story into a business asset.</p></div></div>
+<div class="host rv"><img src="img/fredx/makenna-circle.webp?v=320496" alt="Makenna Riley" loading="lazy" width="900" height="791"><div><h3>Makenna Riley</h3><p class="role">Branding and business strategist · CEO, The GSD Company</p><p>Makenna co-founded a seven-figure coaching business at 17, has served more than 5,000 students through The GSD Company and partners with The Forbes Factor. At FRedX she teaches the art of closing from stage, even when you are told “no pitching.”</p></div></div>
 </div>
-<figure class="rv"><img src="img/fredx/comma-club.webp?v=318314" alt="Forbes and Makenna Riley with the Two Comma Club X award" loading="lazy" width="1200" height="628"><figcaption><b>Two Comma Club X</b>Mother and daughter, honoured together for $10 million in sales. The same two people coach you for three days.</figcaption></figure>
+<figure class="rv"><img src="img/fredx/comma-club.webp?v=320496" alt="Forbes and Makenna Riley with the Two Comma Club X award" loading="lazy" width="1200" height="628"><figcaption><b>Two Comma Club X</b>Mother and daughter, honoured together for $10 million in sales. The same two people coach you for three days.</figcaption></figure>
 </div>
 </section>
 
 <section class="days" id="days">
 <div class="wrap">
-<div class="center rv"><p class="eyebrow">The three-day experience</p><h2>Three Days That Could Change the Way the World Sees You.</h2><p class="lead">Thursday you are coached. Friday you are the show. Saturday you are the brand.</p></div>
-<div class="list">
-<div class="day rv"><img src="img/fredx/d1-a.webp?v=318314" alt="The FRedX training room, every hand up" loading="lazy" width="1400" height="1050"><div class="tx"><p class="d">Thursday, January 28</p><h3>Own Your Message.</h3><p>Speaker training, message development, business pitching, storytelling and preparation.</p>
-<details><summary>Everything on Thursday</summary><ul><li>Forbes’ high-impact speaker training, live in the room</li><li>The Pitch Like a Pro formula, so you can sell from stage</li><li>Live coaching from Forbes Riley on your message</li><li>Pitch your business in front of a supportive audience</li><li>Makenna’s session: the art of closing from stage, even when you are told “no pitching”</li><li>Your talk sharpened for Friday’s filming</li><li>Catered lunch, your FRedX swag bag, your workbook and your FRedX tee</li></ul></details></div></div>
-<div class="day rv"><img src="img/fredx/d2-a.webp?v=318314" alt="The multi-camera wall filming a FRedX talk" loading="lazy" width="1400" height="750"><div class="tx"><p class="d">Friday, January 29</p><h3>You Are the Star of the Show.</h3><p>Your talk on the FRedX stage, live to the room and to the virtual audience around the world, filmed on three cameras, coached, a private Mastermind pitch, then the award show and the Lip Sync Extravaganza.</p>
-<details><summary>Everything on Friday</summary><ul><li>Your five minutes on the FRedX stage, under real lights</li><li>Streamed live to the FRedX virtual audience around the world, so your people can watch you in real time</li><li>Filmed on three cameras and photographed on stage</li><li>Published after the event on Forbes Riley’s YouTube channel and the FRedX channel</li><li>Coached by Forbes, live, after your talk</li><li>Learn from every other talk in the room</li><li>Pitch live inside Forbes Riley’s private Mastermind, to real entrepreneurs</li><li>Catered lunch</li><li class="ev">The glamorous FRedX award ceremony, then the Lip Sync Extravaganza</li></ul></details></div></div>
-<div class="day rv"><img src="img/fredx/d3-c.webp?v=318314" alt="Cameras and lights in Forbes Riley Studios" loading="lazy" width="1400" height="750"><div class="tx"><p class="d">Saturday, January 30</p><h3>Own Your Brand.</h3><p>The ultimate branding photo shoot with award-winning photographer Joshua Self, professional makeup, posing direction, and your on-camera testimonial.</p>
-<details><summary>Everything on Saturday</summary><ul><li>Your branding photo shoot with award-winning photographer Joshua Self</li><li>Professional makeup artist before you step in front of the lens</li><li>Studio lighting, posing direction and photography</li><li>Your on-camera testimonial filmed in the studio</li><li>Catered lunch</li><li>After the event: your professionally edited talk video and your photographs, delivered</li></ul></details></div></div>
+<div class="center rv"><p class="eyebrow">Three days · tap a day to open it</p><h2>Everything You Get, Day by Day.</h2><p class="lead">Thursday you are coached. Friday you are the show. Saturday you are the brand. Open each day and see all of it.</p></div>
+<div class="cal rv">
+<div class="dayt quiet pic"><img src="img/fredx/flyin.webp?v=320496" alt="" loading="lazy"><b>Wed Jan 27</b><span>Fly in</span><small>Tampa International</small></div>
+<button class="dayt" type="button" data-d="1"><em>Open</em><b>Thu Jan 28 · Day 1</b><span>You get coached</span><small><i>8</i> things inside</small></button>
+<button class="dayt" type="button" data-d="2"><em>Open</em><b>Fri Jan 29 · Day 2</b><span>You are the star</span><small><i>11</i> things inside</small></button>
+<button class="dayt" type="button" data-d="3"><em>Open</em><b>Sat Jan 30 · Day 3</b><span>You get the shoot</span><small><i>8</i> things inside</small></button>
+<div class="dayt quiet pic"><img src="img/fredx/flyhome.webp?v=320496" alt="" loading="lazy"><b>Sun Jan 31</b><span>Fly home</span><small>With the goods</small></div>
+</div>
+<div class="dayp rv" id="dayp">
+<div class="dp" data-p="1"><div class="mos"><img class="big" src="img/fredx/d1-a.webp?v=320496" alt="The FRedX training room, every hand up" loading="lazy" width="1400" height="1050"><img src="img/fredx/d1-b.webp?v=320496" alt="Forbes Riley coaching on the FRedX stage" loading="lazy" width="1000" height="750"><img src="img/fredx/stage-coach.webp?v=320496" alt="A speaker being coached on the FRedX stage" loading="lazy" width="1158" height="619"></div><div class="tx"><p class="when">Day 1 · Thursday, January 28, 2027 · all day</p><h3>Coached by Forbes. Your road to success from stage.</h3>
+<div class="blk"><p class="lbl">To start</p><ul><li>Forbes’ high-impact speaker training, live in the room</li><li>The Pitch Like a Pro formula, so you can sell from stage</li></ul></div>
+<div class="blk"><p class="lbl">Through the day</p><ul><li>Live coaching from Forbes Riley on your message, line by line</li><li>Pitch your business in front of a supportive audience</li><li>Makenna’s session: the art of closing from stage, even when you are told “no pitching”</li><li>Rehearse on the real stage, under the real lights, before it counts</li></ul></div>
+<div class="blk"><p class="lbl">To finish</p><ul><li>Your talk sharpened for tomorrow’s filming</li><li>Your FRedX swag bag, workbook and tee</li></ul></div>
+<div class="pills"><span class="pill2">Catered lunch is on us</span><span class="pill2">Forbes in the room all day</span><span class="pill2">Swag bag, workbook, tee</span></div></div></div>
+<div class="dp" data-p="2"><div class="mos"><img class="big" src="img/fredx/d2-a.webp?v=320496" alt="The multi-camera wall filming a FRedX talk" loading="lazy" width="1400" height="750"><img src="img/fredx/d2-d.webp?v=320496" alt="Forbes and Makenna in gowns at the award ceremony" loading="lazy" width="1000" height="667"><div class="vmini"><button class="vbtn" type="button" data-yt="YU6jUJWK1HU" data-title="Forbes and Joshua lip sync Summer Lovin at FRedX" aria-label="Play the FRedX lip sync"><img src="https://i.ytimg.com/vi/YU6jUJWK1HU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"><i></i></span><span class="lbl">Lip sync · play</span></button></div></div><div class="tx"><p class="when">Day 2 · Friday, January 29, 2027 · all day and all night</p><h3>You are the star of the show.</h3>
+<div class="blk"><p class="lbl">To start</p><ul><li>Your talk on the FRedX stage, under real lights, in front of the live room</li><li>Streamed live to the FRedX virtual audience around the world</li><li>Filmed on three cameras and photographed on stage</li></ul></div>
+<div class="blk"><p class="lbl">Through the day</p><ul><li>Coached by Forbes, live, after your talk</li><li>Learn from every other talk in the room</li><li>Pitch live inside Forbes Riley’s private Mastermind, to real entrepreneurs who could become partners, clients or investors</li></ul></div>
+<div class="blk"><p class="lbl">Friday night</p><ul><li>The glamorous FRedX award ceremony: black tie, every speaker honoured on stage</li><li>The Lip Sync Extravaganza, where entrepreneurs become rockstars</li><li>Thirty strangers from Thursday, one stage, one band</li></ul></div>
+<div class="blk"><p class="lbl">After the event</p><ul><li>Your three-camera edit, published on Forbes Riley’s YouTube channel and the FRedX channel</li><li>The files, yours to use anywhere</li></ul></div>
+<div class="pills"><span class="pill2">Catered lunch is on us</span><span class="pill2">The award ceremony</span><span class="pill2">Lip Sync Extravaganza</span></div></div></div>
+<div class="dp" data-p="3"><div class="mos"><img class="big" src="img/fredx/d3-a.webp?v=320496" alt="A branding portrait on the FRedX stage" loading="lazy" width="1400" height="1050"><img src="img/fredx/d3-c.webp?v=320496" alt="Cameras and lights in Forbes Riley Studios" loading="lazy" width="1400" height="750"><img src="img/fredx/team-shirts.webp?v=320496" alt="The whole FRedX cohort in their tees" loading="lazy" width="1000" height="500"></div><div class="tx"><p class="when">Day 3 · Saturday, January 30, 2027 · all day</p><h3>The ultimate branding photo shoot.</h3>
+<div class="blk"><p class="lbl">To start</p><ul><li>Your branding photo shoot with award-winning photographer Joshua Self</li><li>A professional makeup artist before you step in front of the lens</li><li>Studio lighting, posing direction and photography</li></ul></div>
+<div class="blk"><p class="lbl">Through the day</p><ul><li>Brand images that represent you at your best, everywhere online</li><li>Your on-camera testimonial filmed in the studio</li><li>The group photo with your new FRedX family</li></ul></div>
+<div class="blk"><p class="lbl">After the event</p><ul><li>Your edited photographs, delivered</li><li>Your professionally edited talk, delivered</li></ul></div>
+<div class="pills"><span class="pill2">Catered lunch is on us</span><span class="pill2">Joshua Self, photographer</span><span class="pill2">Photos and video, delivered</span></div></div></div>
 </div>
 </div>
 </section>
@@ -486,7 +550,7 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="rv">
 <div class="ba">
 <figure><div class="ph">Attendee’s old headshot</div><figcaption>Before</figcaption></figure>
-<figure><img src="img/fredx/d3-a.webp?v=318314" alt="A FRedX branding portrait by Joshua Self" loading="lazy" width="1400" height="1050"><figcaption>After</figcaption></figure>
+<figure><img src="img/fredx/d3-a.webp?v=320496" alt="A FRedX branding portrait by Joshua Self" loading="lazy" width="1400" height="1050"><figcaption>After</figcaption></figure>
 </div>
 <p class="bacap">Same person, 48 hours apart.</p>
 </div>
@@ -497,16 +561,16 @@ footer a{color:var(--soft);text-decoration:none}
 <div class="wrap">
 <div class="center rv"><p class="eyebrow">Friday night</p><h2>Then the Glamour Begins.</h2><p class="lead">You just gave the talk of your life. Now you get celebrated for it. Dress up, walk the carpet, take the award. Then take the mic for something entirely different.</p></div>
 <div class="night rv">
-<div class="nc"><img src="img/fredx/d2-d.webp?v=318314" alt="Forbes and Makenna in gowns at the FRedX award ceremony with the whole room cheering" loading="lazy" width="1000" height="667"><div class="tx"><p class="d">Black tie</p><h3>The FRedX Award Ceremony</h3><p>A glamorous award night where every speaker is honoured on stage. Real awards, real gowns, real photos. This is the picture that goes on the wall.</p></div></div>
-<div class="nc"><img src="img/fredx/d2-c.webp?v=318314" alt="A FRedX attendee in sequins performing at the Lip Sync Extravaganza" loading="lazy" width="1000" height="667"><div class="tx"><p class="d">The after-party</p><h3>The Lip Sync Extravaganza</h3><p>The exclusive FRedX finale where entrepreneurs become rockstars. Costumes, choreography, a crowd screaming your name. The strangers from Thursday morning are now your band.</p></div></div>
+<div class="nc"><img src="img/fredx/d2-d.webp?v=320496" alt="Forbes and Makenna in gowns at the FRedX award ceremony with the whole room cheering" loading="lazy" width="1000" height="667"><div class="tx"><p class="d">Black tie</p><h3>The FRedX Award Ceremony</h3><p>A glamorous award night where every speaker is honoured on stage. Real awards, real gowns, real photos. This is the picture that goes on the wall.</p></div></div>
+<div class="nc"><img src="img/fredx/d2-c.webp?v=320496" alt="A FRedX attendee in sequins performing at the Lip Sync Extravaganza" loading="lazy" width="1000" height="667"><div class="tx"><p class="d">The after-party</p><h3>The Lip Sync Extravaganza</h3><p>The exclusive FRedX finale where entrepreneurs become rockstars. Costumes, choreography, a crowd screaming your name. The strangers from Thursday morning are now your band.</p></div></div>
 </div>
 <div class="grid">
 <div class="collage rv">
-<img class="tall" src="img/fredx/finale.webp?v=318314" alt="Forbes and Makenna with the whole room, arms up" loading="lazy" width="1400" height="750">
-<img src="img/fredx/award.webp?v=318314" alt="Forbes Riley presenting a FRedX award" loading="lazy" width="1000" height="500">
-<img src="img/fredx/g55.webp?v=318314" alt="Costumes at the Friday night lip sync" loading="lazy" width="900" height="600">
-<img src="img/fredx/party.webp?v=318314" alt="The Friday night party" loading="lazy" width="1400" height="750">
-<img src="img/fredx/crowd-shirts.webp?v=318314" alt="FRedX attendees in their I Forbes’d It tees" loading="lazy" width="1000" height="500">
+<img class="tall" src="img/fredx/finale.webp?v=320496" alt="Forbes and Makenna with the whole room, arms up" loading="lazy" width="1400" height="750">
+<img src="img/fredx/award.webp?v=320496" alt="Forbes Riley presenting a FRedX award" loading="lazy" width="1000" height="500">
+<img src="img/fredx/g55.webp?v=320496" alt="Costumes at the Friday night lip sync" loading="lazy" width="900" height="600">
+<img src="img/fredx/party.webp?v=320496" alt="The Friday night party" loading="lazy" width="1400" height="750">
+<img src="img/fredx/crowd-shirts.webp?v=320496" alt="FRedX attendees in their I Forbes’d It tees" loading="lazy" width="1000" height="500">
 </div>
 <div class="feat rv"><div class="media"><button class="vbtn" type="button" data-yt="SeFZwqM_HN4" data-title="When the whole room came together: the FRedX We Are the World finale" aria-label="Play the FRedX We Are the World finale"><img src="https://i.ytimg.com/vi/SeFZwqM_HN4/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="play"><i></i></span><span class="lbl">The finale</span></button></div><p>Thirty people who walked in as strangers on Thursday, on one stage together on Friday night. That is the part nobody warns you about: the friendships are the real takeaway. FRedX alumni refer each other, hire each other and show up for each other long after Saturday.</p></div>
 </div>
@@ -571,7 +635,7 @@ footer a{color:var(--soft);text-decoration:none}
 </section>
 
 <section class="final">
-<div class="bg"><img src="img/fredx/finale.webp?v=318314" alt="" loading="lazy" width="1400" height="750"></div>
+<div class="bg"><img src="img/fredx/finale.webp?v=320496" alt="" loading="lazy" width="1400" height="750"></div>
 <div class="wrap">
 <p class="eyebrow">Final invitation</p>
 <h2>Thursday You’re a Stranger. Saturday You’re a Star.</h2>
@@ -608,7 +672,12 @@ footer a{color:var(--soft);text-decoration:none}
   function pick(k){nodes.forEach(function(n){var on=n.getAttribute('data-k')===k;n.classList.toggle('on',on);n.setAttribute('aria-pressed',on?'true':'false')});lines.forEach(function(l){l.classList.toggle('on',l.getAttribute('data-k')===k)});pds.forEach(function(d){d.classList.toggle('on',d.getAttribute('data-k')===k)});core.classList.add('on');var n=port.querySelector('.node[data-k="'+k+'"]');if(n)ct.textContent=n.textContent}
   nodes.forEach(function(n){['mouseenter','focus','click'].forEach(function(ev){n.addEventListener(ev,function(){touched=true;clearInterval(auto);pick(n.getAttribute('data-k'));track('portfolio_spoke',{spoke:n.getAttribute('data-k')})})})});
   var pio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!touched&&!auto){pick(order[0]);auto=setInterval(function(){idx=(idx+1)%order.length;pick(order[idx])},2800);pio.disconnect()}})},{threshold:.5});pio.observe(port)}
-  // tracking on CTAs
+  // day by day panels
+var dts=document.querySelectorAll('.dayt[data-d]'),dps=document.querySelectorAll('.dp');
+function openDay(n,scroll){dts.forEach(function(t){t.classList.toggle('on',t.getAttribute('data-d')===n)});dps.forEach(function(p){p.classList.remove('on');void p.offsetWidth});dps.forEach(function(p){if(p.getAttribute('data-p')===n)p.classList.add('on')});if(scroll&&innerWidth<900){var el=document.getElementById('dayp');window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'})}track('day_open',{day:n})}
+dts.forEach(function(t){t.addEventListener('click',function(){openDay(t.getAttribute('data-d'),true)})});
+if(dts.length){dts[0].classList.add('on');dps[0].classList.add('on')}
+// tracking on CTAs
   document.querySelectorAll('[data-track]').forEach(function(a){a.addEventListener('click',function(){track(a.getAttribute('data-track'))})});
   // sticky mobile CTA once the hero CTA has scrolled away, hidden while the enroll card is on screen
   var hero=document.querySelector('.hero .cta'),enroll=document.getElementById('enroll'),m=document.getElementById('mcta');

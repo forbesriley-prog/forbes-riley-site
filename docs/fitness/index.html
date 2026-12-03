@@ -33,7 +33,7 @@
   h3{font-size:clamp(22px,2.4vw,32px)}
   p{max-width:58ch}
   .eyebrow{font:600 13px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;margin-bottom:28px}
-  .eyebrow::before{content:"";width:36px;height:2px;background:currentColor}
+  .eyebrow::before{display:none}
   .lead{font-size:clamp(18px,1.6vw,24px);margin-top:32px;line-height:1.5}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 15px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:22px 34px;background:var(--red);color:#fff;transition:.15s;white-space:nowrap}
   .btn:hover{background:var(--red-dk)}
@@ -76,17 +76,53 @@
   @media(max-width:640px){.logo{font-size:12px;gap:8px}.logo img{width:30px;height:30px}}
 
   /* HERO */
-  .hero{background:var(--red);color:#fff;padding:clamp(48px,6vw,96px) 0 0;min-height:min(88vh,860px);display:flex;align-items:center}
-  .hero .wrap{width:100%}
-  .hero h1{font-size:clamp(44px,5.6vw,88px)}
-  .hero h1 span{display:block}
-  .hero h1 .accent{color:var(--navy)}
-  .hero .text{max-width:54%;position:relative;z-index:2;padding-bottom:clamp(48px,6vw,96px)}
-  .hero .mascot{position:absolute;right:0;bottom:0;height:min(92%,800px);width:auto;max-width:48%;object-fit:contain;object-position:bottom right;filter:drop-shadow(-20px 0 60px rgba(0,0,0,.35))}
-  .hero .eyebrow{color:#fff}
-  .hero .btn.white{background:#fff;color:var(--red)}
-  .hero .btn.navy{background:var(--navy)}
-  @media(max-width:900px){.hero{min-height:0;display:block;padding-bottom:0}.hero .text{max-width:none;padding-bottom:32px}.hero .mascot{position:relative;height:auto;width:80%;max-width:360px;margin:0 auto;display:block;filter:none}}
+  header.hero{background:var(--navy);color:#fff;padding:0;min-height:min(86vh,820px);display:flex;align-items:center}
+  .hero .wrap{width:100%;padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+  .hero .shot{position:absolute;right:0;top:0;bottom:0;width:52%}
+  .hero .shot img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  .hero .shot::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(6,26,51,0) 35%)}
+  .hero h1{font-size:clamp(34px,3.7vw,58px)}
+  .hero h1 .accent{color:var(--red)}
+  .hero .text{max-width:52%;position:relative;z-index:2}
+  .hero .name{font:700 14px/1 var(--body);letter-spacing:.3em;text-transform:uppercase;margin-bottom:22px;color:#fff}
+  .hero .name b{color:var(--red)}
+  .hero .btn.white{background:#fff;color:var(--navy)}
+  @media(max-width:900px){header.hero{min-height:0;display:block}.hero .shot{position:relative;width:100%;height:110vw;max-height:560px}.hero .shot::before{background:linear-gradient(180deg,rgba(6,26,51,0) 60%,var(--navy))}.hero .text{max-width:none}.hero .wrap{padding-top:24px;padding-bottom:0}header.hero{padding:0}}
+
+  /* AWARDS */
+  .awards{background:var(--red);color:#fff;padding:40px 0}
+  .awards .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .award{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+  .award svg{width:72px;height:72px}
+  .award b{font-family:var(--display);font-size:15px;line-height:1.1;text-transform:uppercase}
+  .award span{font:600 11px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+  @media(max-width:1000px){.awards .wrap{grid-template-columns:repeat(3,1fr);gap:28px 16px}}
+  @media(max-width:560px){.awards .wrap{grid-template-columns:repeat(2,1fr)}}
+
+  /* EXPLAIN + VIDEO */
+  .two h2{font-size:clamp(32px,3.6vw,56px)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+  @media(max-width:900px){.two{grid-template-columns:1fr}}
+  .plain{font-size:clamp(18px,1.6vw,23px);line-height:1.5;margin-top:24px}
+  .plain b{color:var(--red);font-weight:700}
+  .video{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--navy)}
+  .video img{width:100%;height:100%;object-fit:cover;filter:none}
+  .video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .video .cap{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:14px 18px;font:600 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase}
+
+  /* TRANSFORMATION */
+  .before-after{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+  .before-after figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+  .before-after img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .before-after .ba{position:absolute;left:0;top:0;background:var(--red);color:#fff;padding:12px 18px;font-family:var(--display);font-size:22px;text-transform:uppercase}
+  .before-after figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(6,26,51,.9);color:#fff;padding:14px 18px;font:600 12px/1.4 var(--body);letter-spacing:.12em;text-transform:uppercase}
+  .before-after .stat{aspect-ratio:4/5;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+  .before-after .stat b{font-family:var(--display);font-size:clamp(56px,7vw,120px);line-height:.9}
+  .before-after .stat span{font:600 13px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;margin-top:14px}
+  @media(max-width:700px){.before-after{grid-template-columns:1fr}}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+  .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+  @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
 
   /* TICKER */
   .ticker{background:var(--red);color:#fff;overflow:hidden;padding:18px 0}
@@ -116,7 +152,6 @@
   .strip figcaption{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;padding:12px 16px;font:700 12px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
   @media(max-width:700px){.strip{grid-template-columns:1fr}.strip figure{aspect-ratio:16/10}}
   .video{display:block;position:relative;aspect-ratio:16/9;margin-top:16px;overflow:hidden}
-  .video img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) sepia(1) hue-rotate(185deg) saturate(3) brightness(.7)}
   .video .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 
   /* price */
@@ -156,52 +191,77 @@
   <div class="wrap">
     <a class="logo" href="#"><img src="img/acf-head-badge.jpg" alt="Alpha Cock Fitness rooster">ALPHA COCK <span>FITNESS</span></a>
     <div class="navlinks">
-      <a href="#what">What it is</a>
+      <a href="#what">What he does</a>
       <a href="#banned">Banned list</a>
-      <a href="#method">The method</a>
-      <a href="#josh">Josh</a>
-      <a href="#course">Course</a>
+      <a href="#story">Josh</a>
+      <a href="#offers">Buy</a>
       <a href="#faq">FAQ</a>
     </div>
     <a class="btn" href="#free"><span class="long">Get the free training</span><span class="short">Free list</span></a>
   </div>
 </nav>
 
-<!-- HERO: navy -->
+<!-- HERO -->
 <header class="hero">
+  <div class="shot"><img src="img/josh-course.jpg" alt="Joshua Self training in the gym"></div>
   <div class="wrap">
     <div class="text">
-      <div class="eyebrow">Biomechanics-first training by Joshua Self</div>
-      <h1><span>Don't</span><span>just lift.</span><span class="accent">Lift methodically.</span></h1>
-      <p class="lead">A two-time Arnold Amateur champion's system: 21 exercises chosen by the angle, not by tradition. Build muscle fast and keep your joints for life.</p>
+      <div class="name">Joshua Self <b>·</b> Alpha Cock Fitness</div>
+      <h1>Two-time Arnold champion. <span class="accent">He'll show you how to lift without wrecking your joints.</span></h1>
+      <p class="lead">Personal trainer and online coach. 21 exercises, each picked for the angle it loads the muscle, so you grow fast and your shoulders, back and knees last. He rebuilt his own body with them after six months in a wheelchair.</p>
       <div class="ctas">
-        <a class="btn navy" href="#free">Get the Banned List, free</a>
-        <a class="btn white" href="#course">See the course</a>
+        <a class="btn" href="#free">Get his Banned List, free</a>
+        <a class="btn white" href="#what">See how he trains</a>
       </div>
     </div>
-    <img class="mascot" src="img/acf-cutout.png" alt="The Alpha Cock Fitness rooster: a rooster-headed bodybuilder with crossed arms">
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true" style="background:var(--navy)">
-  <div class="ticker-track">
-    <span><i></i>Arnold Amateur Champion 2015 <i></i>Arnold Amateur Masters Champion 2024 <i></i>WFF World Championships medalist <i></i>Jay Cutler Desert Classic Champion <i></i>Six months in a wheelchair, then back on the podium <i></i>Still placing at the Arnold at 47</span>
-    <span><i></i>Arnold Amateur Champion 2015 <i></i>Arnold Amateur Masters Champion 2024 <i></i>WFF World Championships medalist <i></i>Jay Cutler Desert Classic Champion <i></i>Six months in a wheelchair, then back on the podium <i></i>Still placing at the Arnold at 47</span>
+<svg width="0" height="0" style="position:absolute"><symbol id="laurel" viewBox="0 0 72 72"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 58c-9-7-13-19-9-31"/><path d="M54 58c9-7 13-19 9-31"/><path d="M12 34c-5-2-7-6-7-10 5 0 9 3 10 8M14 44c-5 0-9-3-10-8 5-1 9 1 11 5M20 52c-5 1-9-1-12-5 4-2 9-1 12 2M60 34c5-2 7-6 7-10-5 0-9 3-10 8M58 44c5 0 9-3 10-8-5-1-9 1-11 5M52 52c5 1 9-1 12-5-4-2-9-1-12 2"/></g><path fill="currentColor" d="M36 14l5.6 11.6 12.8 1.7-9.4 8.8 2.4 12.6L36 42.6l-11.4 6.1 2.4-12.6-9.4-8.8 12.8-1.7z"/></symbol></svg>
+
+<!-- AWARDS -->
+<div class="awards">
+  <div class="wrap">
+    <div class="award"><svg><use href="#laurel"/></svg><b>Arnold Amateur Champion</b><span>Men's Physique · 2015</span></div>
+    <div class="award"><svg><use href="#laurel"/></svg><b>Arnold Amateur Champion</b><span>Masters 40+ · 2024</span></div>
+    <div class="award"><svg><use href="#laurel"/></svg><b>Jay Cutler Classic Champion</b><span>Las Vegas · 2015</span></div>
+    <div class="award"><svg><use href="#laurel"/></svg><b>WFF World Championships</b><span>Medalist · Dublin 2016</span></div>
+    <div class="award"><svg><use href="#laurel"/></svg><b>Amateur Olympia Top 5</b><span>Masters · 2022</span></div>
+    <div class="award"><svg><use href="#laurel"/></svg><b>5× NPC Class Champion</b><span>2015 to 2024</span></div>
   </div>
 </div>
 
-<!-- WHAT IT IS: white -->
+<!-- WHAT HE DOES: white -->
 <section id="what" class="b-white">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">What he does, in plain English</div>
+      <h2>He coaches people to lift the way he lifts.</h2>
+      <p class="plain">Most gyms teach the same exercises from the 1970s. Josh threw four of them out because they put the shoulder in its weakest position under load, and he replaced the rest with the movement that hits the muscle at the <b>right angle</b>. Twenty-one exercises in total. Everyone does the same ones. Only the sets and reps change with your goal.</p>
+      <p class="plain">You can buy it three ways: a <b>$27 PDF</b> of the 21 exercises, the <b>$147 video course</b> where he shows every one from two angles, or <b>coaching with Josh himself</b>. Busy men over 35 with a shoulder, back or knee that complains are who it's built for.</p>
+      <div class="ctas"><a class="btn" href="#offers">See the three options</a></div>
+    </div>
+    <a class="video" href="https://www.youtube.com/watch?v=dAeYao99v10" target="_blank" rel="noopener"><img src="img/josh-portrait-breeze.jpg" alt="Joshua Self in the gym"><span class="btn play">&#9654; Watch him explain it (18 min)</span><span class="cap">The VRLU interview · how he trains and why</span></a>
+  </div>
+</section>
+
+<!-- TRANSFORMATION: navy -->
+<section id="story" class="b-navy">
   <div class="wrap">
-    <div class="eyebrow">What this is</div>
-    <h2>An online course from a champion who trains differently.</h2>
-    <p class="lead">The 21 exercises Josh uses to prepare for a stage, filmed from two angles, with the reason behind every one. A nutrition guide. A sets-and-reps template for your goal. A private community that checks your form. Learn it once, use it for life.</p>
-    <ul class="rows">
-      <li><span class="n">01</span><div><h3>The Playbook</h3><p>A 40-page PDF: the 21 exercises on one card each, the banned list with swaps, 21 rules Josh lives by, a 7-day plate template. <a href="playbook/playbook.pdf" target="_blank" rel="noopener" style="text-decoration:underline">Preview the draft</a>.</p></div><span class="pr">$27<br><span style="opacity:.6">Start here</span></span></li>
-      <li><span class="n">02</span><div><h3>The Method</h3><p>The full 21-exercise video course, the written biomechanics, the nutrition guide, lifetime access.</p></div><span class="pr">$147<br><span style="opacity:.6">One time</span></span></li>
-      <li><span class="n">03</span><div><h3>The Coop</h3><p>The members' community. Post a video of your set, get the angle corrected. Monthly live Q&amp;A with Josh.</p></div><span class="pr">Monthly<br><span style="opacity:.6">30 days free with The Method</span></span></li>
-      <li><span class="n">04</span><div><h3>Roost 1:1</h3><p>Executive coaching with Josh, in St. Petersburg or remote. Weekly form review and a programme built around your injuries.</p></div><span class="pr">Apply<br><span style="opacity:.6">Four spots a quarter</span></span></li>
-    </ul>
+    <div class="eyebrow">The comeback</div>
+    <h2>Wheelchair to <span class="accent">Arnold champion</span> in four years. At 46.</h2>
+    <p class="lead">On January 2, 2020 a car hit Josh's motorcycle. Ankle, ribs, back. Two surgeries and six months in a wheelchair. He trained his way back with the same 21 exercises he teaches, and won his class at the Arnold Amateur in Columbus in 2024. He took second there again in 2025, at 47.</p>
+    <div class="before-after">
+      <div class="stat"><b>6</b><span>months in a wheelchair · 2020</span></div>
+      <figure><img src="img/josh-arnold-2024.jpg" alt="Joshua Self on stage with his trophy at the 2024 Arnold Amateur"><span class="ba">After</span><figcaption>Arnold Amateur Masters champion · Columbus, 2024</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <img src="img/josh-worlds.jpg" alt="Joshua Self on stage in 2018">
+      <img src="img/josh-portrait-breeze.jpg" alt="Joshua Self gym portrait">
+      <img src="img/josh-arnold-champion.jpg" alt="Joshua Self with his Arnold trophy">
+      <img src="img/josh-ein-1.jpg" alt="Joshua Self beside the Arnold statue in Columbus">
+    </div>
+    <p class="lead" style="font-size:16px;opacity:.8">Ten years on stage, from his first show in 2013 to still placing at the Arnold at 47. Client transformations go here once Josh sends them.</p>
   </div>
 </section>
 
@@ -222,65 +282,17 @@
   </div>
 </section>
 
-<!-- METHOD: navy + photo -->
-<section id="method" class="b-navy has-photo">
-  <div class="photo"><img src="img/josh-portrait-breeze.jpg" alt=""></div>
+<!-- WHAT IT IS: white -->
+<section id="offers" class="b-white">
   <div class="wrap">
-    <div class="eyebrow">The method</div>
-    <h2>Same bones. Same muscles. <span class="accent">Same 21 exercises.</span></h2>
-    <p class="lead">A 49-year-old champion and a 52-year-old CFO have identical skeletons. The exercises don't change. Only the sets and reps do. Every movement passed three tests.</p>
+    <div class="eyebrow">What you can buy</div>
+    <h2>Three ways in. <span class="accent">Start at $27.</span></h2>
     <ul class="rows">
-      <li><span class="n">01</span><div><h3>The angle</h3><p>Does the resistance pull along the muscle's fibres? If not, you're training leverage, not tissue.</p></div></li>
-      <li><span class="n">02</span><div><h3>The joint</h3><p>Can the joint hold this position under load for the next thirty years? If not, it's out.</p></div></li>
-      <li><span class="n">03</span><div><h3>The return</h3><p>Does it build more muscle per set than the alternative? Nine hard sets on the right exercise beat twenty on the wrong one.</p></div></li>
+      <li><span class="n">01</span><div><h3>The Playbook</h3><p>A 40-page PDF: the 21 exercises on one card each, the banned list with swaps, 21 rules Josh lives by, a 7-day plate template. <a href="playbook/playbook.pdf" target="_blank" rel="noopener" style="text-decoration:underline">Preview the draft</a>.</p></div><span class="pr">$27<br><span style="opacity:.6">Start here</span></span></li>
+      <li><span class="n">02</span><div><h3>The Method</h3><p>The full 21-exercise video course, the written biomechanics, the nutrition guide, lifetime access.</p></div><span class="pr">$147<br><span style="opacity:.6">One time</span></span></li>
+      <li><span class="n">03</span><div><h3>The Coop</h3><p>The members' community. Post a video of your set, get the angle corrected. Monthly live Q&amp;A with Josh.</p></div><span class="pr">Monthly<br><span style="opacity:.6">30 days free with The Method</span></span></li>
+      <li><span class="n">04</span><div><h3>Roost 1:1</h3><p>Executive coaching with Josh, in St. Petersburg or remote. Weekly form review and a programme built around your injuries.</p></div><span class="pr">Apply<br><span style="opacity:.6">Four spots a quarter</span></span></li>
     </ul>
-  </div>
-</section>
-
-<!-- JOSH: white -->
-<section id="josh" class="b-white">
-  <div class="wrap">
-    <div class="eyebrow">The coach</div>
-    <h2>Built on a <span class="accent">broken body.</span></h2>
-    <p class="lead">Fashion model, camera grip, first show in 2013 with no coach and a four-week tilapia diet. Then biomechanics authority Doug Brignole told him everything he did was wrong, and he listened. On January 2, 2020 a car hit his motorcycle: ankle, ribs, back, six months in a wheelchair. He trained back with the same 21 exercises and won his class at the Arnold Amateur in 2024, at 46.</p>
-    <div class="strip">
-      <figure><img src="img/josh-worlds.jpg" alt="Joshua Self on stage in 2018"><figcaption>2018 · On stage</figcaption></figure>
-      <figure><img src="img/josh-arnold-2024.jpg" alt="Joshua Self with his trophy at the 2024 Arnold Classic"><figcaption>2024 · Arnold Amateur, first</figcaption></figure>
-      <figure><img src="img/josh-arnold-champion.jpg" alt="Joshua Self holding his trophy under a banner of Arnold Schwarzenegger"><figcaption>2024 · Four years after the wheelchair</figcaption></figure>
-    </div>
-    <a class="video" href="https://www.youtube.com/watch?v=dAeYao99v10" target="_blank" rel="noopener"><img src="img/video-thumb.jpg" alt="Beyond the Experience: Methodical Fitness with Joshua Self, VRLU interview"><span class="btn play">&#9654; Watch the 18-minute interview</span></a>
-  </div>
-</section>
-
-<!-- RULES: navy -->
-<section id="rules" class="b-navy">
-  <div class="wrap">
-    <div class="eyebrow">Training, the Josh way</div>
-    <h2>Eight rules he actually trains by.</h2>
-    <ul class="rows">
-      <li><span class="n">1</span><div><h3>Exercise and diet. That's the list.</h3><p>No supplement stack, no hacks. Train correctly, eat correctly, recover.</p></div></li>
-      <li><span class="n">2</span><div><h3>Resistance beats cardio for fat loss.</h3><p>Step off a treadmill and the burn stops. After a hard set your body spends a day rebuilding.</p></div></li>
-      <li><span class="n">3</span><div><h3>It's the angle, not the weight.</h3><p>The same dumbbell either builds the muscle or grinds the joint. The angle decides.</p></div></li>
-      <li><span class="n">4</span><div><h3>Some exercises are banned for everyone.</h3><p>They feel fine until they don't.</p></div></li>
-      <li><span class="n">5</span><div><h3>Everyone gets the same exercises.</h3><p>Man, woman, 25 or 60. Only sets and reps change with your goal.</p></div></li>
-      <li><span class="n">6</span><div><h3>Volume is where the goal lives.</h3><p>Josh runs thirteen hard sets per exercise. A busy 50-year-old runs far fewer. Same list.</p></div></li>
-      <li><span class="n">7</span><div><h3>Stress shows up in your physique.</h3><p>Bad job, bad sleep. Recovery is part of training, not a day off from it.</p></div></li>
-      <li><span class="n">8</span><div><h3>Leave your ego at the door.</h3><p>He had a champion's physique when he was told every ab exercise he did was wrong. He listened.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- COURSE: white -->
-<section id="course" class="b-white has-photo">
-  <div class="photo"><img src="img/josh-ein-1.jpg" alt=""></div>
-  <div class="wrap">
-    <div class="eyebrow">The course</div>
-    <h2>21 exercises. <span class="accent">Zero wasted reps.</span></h2>
-    <div class="price"><small>$</small>147</div>
-    <div class="was">Founding price · regular $197 · lifetime access</div>
-    <p class="lead">The 21 exercises on video from two angles. The why, written down. Sets and reps by goal. The nutrition guide. The banned list with every swap. Thirty days in the Coop. Works in any commercial gym. 30-day money-back guarantee.</p>
-    <div class="ctas"><a class="btn" href="#">Start lifting methodically</a><a class="btn navy" href="#what">Or the $27 Playbook</a></div>
-    <p class="bigquote" style="margin-top:80px;font-size:clamp(22px,2.6vw,38px)">"No nonsense. One of the best and most educated trainers I have ever met."<small>Jerry Thomas Jr., client</small></p>
   </div>
 </section>
 

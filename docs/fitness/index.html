@@ -76,12 +76,17 @@
   @media(max-width:640px){.logo{font-size:12px;gap:8px}.logo img{width:30px;height:30px}}
 
   /* HERO */
-  .hero{background:var(--navy);padding-bottom:0}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+  .hero{background:var(--red);color:#fff;padding:clamp(48px,6vw,96px) 0 0;min-height:min(88vh,860px);display:flex;align-items:center}
+  .hero .wrap{width:100%}
+  .hero h1{font-size:clamp(44px,5.6vw,88px)}
   .hero h1 span{display:block}
-  .hero .mascot{align-self:end;width:100%;max-width:560px;justify-self:end;margin-bottom:-2px}
-  .hero .text{padding-bottom:clamp(60px,8vw,120px)}
-  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .mascot{max-width:340px;justify-self:center;margin-top:24px}.hero .text{padding-bottom:0}}
+  .hero h1 .accent{color:var(--navy)}
+  .hero .text{max-width:54%;position:relative;z-index:2;padding-bottom:clamp(48px,6vw,96px)}
+  .hero .mascot{position:absolute;right:0;bottom:0;height:min(92%,800px);width:auto;max-width:48%;object-fit:contain;object-position:bottom right;filter:drop-shadow(-20px 0 60px rgba(0,0,0,.35))}
+  .hero .eyebrow{color:#fff}
+  .hero .btn.white{background:#fff;color:var(--red)}
+  .hero .btn.navy{background:var(--navy)}
+  @media(max-width:900px){.hero{min-height:0;display:block;padding-bottom:0}.hero .text{max-width:none;padding-bottom:32px}.hero .mascot{position:relative;height:auto;width:80%;max-width:360px;margin:0 auto;display:block;filter:none}}
 
   /* TICKER */
   .ticker{background:var(--red);color:#fff;overflow:hidden;padding:18px 0}
@@ -170,7 +175,7 @@
       <h1><span>Don't</span><span>just lift.</span><span class="accent">Lift methodically.</span></h1>
       <p class="lead">A two-time Arnold Amateur champion's system: 21 exercises chosen by the angle, not by tradition. Build muscle fast and keep your joints for life.</p>
       <div class="ctas">
-        <a class="btn" href="#free">Get the Banned List, free</a>
+        <a class="btn navy" href="#free">Get the Banned List, free</a>
         <a class="btn white" href="#course">See the course</a>
       </div>
     </div>
@@ -178,7 +183,7 @@
   </div>
 </header>
 
-<div class="ticker" aria-hidden="true">
+<div class="ticker" aria-hidden="true" style="background:var(--navy)">
   <div class="ticker-track">
     <span><i></i>Arnold Amateur Champion 2015 <i></i>Arnold Amateur Masters Champion 2024 <i></i>WFF World Championships medalist <i></i>Jay Cutler Desert Classic Champion <i></i>Six months in a wheelchair, then back on the podium <i></i>Still placing at the Arnold at 47</span>
     <span><i></i>Arnold Amateur Champion 2015 <i></i>Arnold Amateur Masters Champion 2024 <i></i>WFF World Championships medalist <i></i>Jay Cutler Desert Classic Champion <i></i>Six months in a wheelchair, then back on the podium <i></i>Still placing at the Arnold at 47</span>

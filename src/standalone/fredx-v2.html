@@ -71,7 +71,7 @@ p{color:var(--soft);font-size:clamp(16px,1.2vw,18px)}
 #invite.docked .invvid{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100vw - 32px));display:block;pointer-events:auto;z-index:81;box-shadow:0 30px 80px rgba(0,0,0,.8)}
 #invite.docked .vclose{display:grid;place-items:center}
 .fbub{position:fixed;right:16px;bottom:16px;z-index:80;display:none;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0;font:inherit}
-.fbub.on{display:flex;animation:tkin .6s both}
+.fbub.on{display:none}
 .fbub img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 20%;border:1px solid var(--gold)}
 .fbub .say{order:-1;background:#120f08;border:1px solid var(--red);color:var(--wh);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:2px;white-space:nowrap}
 @media(max-width:480px){.fbub .say{display:none}}
@@ -98,14 +98,13 @@ p{color:var(--soft);font-size:clamp(16px,1.2vw,18px)}
 .hero h1{margin-top:10px}
 .hero .lead{color:var(--ivory);font-size:clamp(17px,1.35vw,21px);max-width:520px;margin-top:20px;line-height:1.5}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .meta{justify-self:end;text-align:right;display:grid;gap:8px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);font-weight:500;padding-bottom:6px}
-.hero .meta b{color:var(--gold2);font-weight:600}
+.hero .meta{justify-self:end;text-align:right;font-size:14px;color:var(--soft);letter-spacing:.01em;padding-bottom:10px;max-width:260px}
 @media(max-width:860px){
 .hero{min-height:0;grid-template-rows:auto auto}
 .hero .ph{position:relative;aspect-ratio:1000/545;max-height:72svh}
 .hero .ph:after{background:linear-gradient(180deg,rgba(0,0,0,0) 70%,#0a0a0a 100%)}
 .hero .wrap{grid-template-columns:1fr;padding-top:6px;padding-bottom:48px;gap:22px}
-.hero .meta{justify-self:start;text-align:left;order:-1;font-size:11px}
+.hero .meta{justify-self:start;text-align:left;font-size:13px;max-width:none;padding-bottom:0}
 .hero .cta .btn{flex:1 1 100%}
 }
 
@@ -125,7 +124,7 @@ p{color:var(--soft);font-size:clamp(16px,1.2vw,18px)}
 /* film */
 .film{background:radial-gradient(60% 40% at 50% 0%,rgba(168,0,27,.16) 0%,rgba(168,0,27,0) 70%),var(--bk2)}
 .glow{position:relative}.glow:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 30% at 50% 0%,rgba(168,0,27,.14) 0%,rgba(168,0,27,0) 70%)}
-.vid{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;margin-top:40px;border:1px solid var(--line2)}
+.vid{position:relative;max-width:820px;margin-inline:auto;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;margin-top:40px;border:1px solid var(--line2)}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .cover{position:absolute;inset:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s}
 .vid .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
@@ -284,9 +283,9 @@ body{padding-bottom:0}
 <p class="k">Your three days at FRedX</p>
 <h1>See yourself <em>on stage.</em></h1>
 <p class="lead">Your talk on a real stage, three cameras on you, a live room and the world watching. Coached by Forbes. Shot by Joshua Self. Thirty seats.</p>
-<div class="cta"><a class="btn lg" href="#seats" data-track="cta_hero">Reserve a seat</a><a class="btn ghost lg" href="#film" data-track="cta_hero_watch">Watch the film</a></div>
+<div class="cta"><a class="btn lg" href="#seats" data-track="cta_hero">Reserve a seat</a><a class="btn ghost lg" href="#film" data-track="cta_hero_watch">Watch the talks</a></div>
 </div>
-<div class="meta"><span><b>January 28–30, 2027</b></span><span>Forbes Riley Studios</span><span>St. Petersburg, Florida</span></div>
+<p class="meta">January 28–30, 2027 · Forbes Riley Studios · St. Petersburg, Florida</p>
 </div>
 </section>
 
@@ -305,7 +304,7 @@ body{padding-bottom:0}
 </div>
 
 <div class="chap rv">
-<div class="ph"><img src="img/fredx/d2-d.webp" alt="Forbes and Makenna in gowns at the FRedX award ceremony with the room on its feet" loading="lazy" width="1000" height="667"></div>
+<div class="ph"><img src="img/fredx/d3-b.webp" alt="A FRedX speaker receiving her certificate from Forbes on stage" loading="lazy" width="1000" height="1333"></div>
 <div><p class="n">Friday night</p><h3>Black tie. Your name on an award.</h3><p>The ceremony, then the Lip Sync Extravaganza, where entrepreneurs become rockstars. Nobody has ever sat it out.</p><p class="who">Award ceremony · Lip Sync Extravaganza</p></div>
 </div>
 
@@ -318,10 +317,8 @@ body{padding-bottom:0}
 
 <section class="film" id="film">
 <div class="wrap">
-<div class="center rv"><p class="k">Ninety seconds</p><h2>This is FR<span class="rd">ed</span>X.</h2></div>
-<div class="vid rv" id="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/Fe4B7sTRhuc?autoplay=1&rel=0&modestbranding=1" src="about:blank" title="FRedX: a three-day immersive speaker experience by Forbes Riley" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="cover" id="vidcover" role="button" tabindex="0" aria-label="Play the FRedX film"><img src="https://i.ytimg.com/vi/Fe4B7sTRhuc/maxresdefault.jpg" alt=""><div class="vplay"><i></i></div><p class="k">Play</p></div></div>
 
-<div class="center rv" style="margin-top:clamp(64px,8vw,110px)"><p class="k">From the FRedX stage</p><h2>They walked in <em>nervous.</em></h2><p class="sub">Five minutes each. Filmed at FRedX. Tap one to watch.</p></div>
+<div class="center rv"><p class="k">From the FRedX stage</p><h2>They walked in <em>nervous.</em></h2><p class="sub">Five minutes each. Filmed at FRedX. Tap one to watch.</p></div>
 <div class="rail rv" id="rail1"><button class="arr l" data-rail="rail1" aria-label="Scroll back">‹</button><div class="track">
 <div class="vc" data-id="yAmYdpXYah4"><div class="th"><img src="https://i.ytimg.com/vi/yAmYdpXYah4/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">From Poverty to $5M</p><p class="vw">Cristian Hauser</p></div>
 <div class="vc" data-id="h2EDgdRxP4g"><div class="th"><img src="https://i.ytimg.com/vi/h2EDgdRxP4g/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">The Sentence That Could Save a Life</p><p class="vw">Sandy Austin</p></div>
@@ -343,6 +340,8 @@ body{padding-bottom:0}
 <div class="vc" data-id="yQQs2C1QPws"><div class="th"><img src="https://i.ytimg.com/vi/yQQs2C1QPws/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">Finding Joy in the Journey</p><p class="vw">Sheryl Maize</p></div>
 </div><button class="arr r" data-rail="rail1" aria-label="Scroll forward">›</button></div>
 
+<div class="center rv" style="margin-top:clamp(64px,8vw,110px)"><p class="k">Ninety seconds</p><h2>This is FR<span class="rd">ed</span>X.</h2></div>
+<div class="vid rv" id="vid"><iframe data-src="https://www.youtube-nocookie.com/embed/Fe4B7sTRhuc?autoplay=1&rel=0&modestbranding=1" src="about:blank" title="FRedX: a three-day immersive speaker experience by Forbes Riley" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><div class="cover" id="vidcover" role="button" tabindex="0" aria-label="Play the FRedX film"><img src="https://i.ytimg.com/vi/Fe4B7sTRhuc/maxresdefault.jpg" alt=""><div class="vplay"><i></i></div><p class="k">Play</p></div></div>
 <div class="center rv" style="margin-top:clamp(56px,7vw,96px)"><p class="k">Friday night</p><h2>The <em>lip syncs.</em></h2></div>
 <div class="rail rv" id="rail2"><button class="arr l" data-rail="rail2" aria-label="Scroll back">‹</button><div class="track">
 <div class="vc" data-id="SeFZwqM_HN4"><div class="th"><img src="https://i.ytimg.com/vi/SeFZwqM_HN4/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">The “We Are the World” finale</p><p class="vw">The whole room</p></div>
@@ -353,7 +352,6 @@ body{padding-bottom:0}
 <div class="vc" data-id="mqdGxaJk5p8"><div class="th"><img src="https://i.ytimg.com/vi/mqdGxaJk5p8/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">“Hit Me Baby One More Time”</p><p class="vw">Verneka Murphy</p></div>
 <div class="vc" data-id="T-IgnUyTUhI"><div class="th"><img src="https://i.ytimg.com/vi/T-IgnUyTUhI/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">“Hit Me With Your Best Shot”</p><p class="vw">The FRedX stage</p></div>
 <div class="vc" data-id="oWEQEIMhU6Q"><div class="th"><img src="https://i.ytimg.com/vi/oWEQEIMhU6Q/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">Mother-daughter Christmas mashup</p><p class="vw">Forbes and Makenna</p></div>
-<div class="vc" data-id="fatUIDiMz0M"><div class="th"><img src="https://i.ytimg.com/vi/fatUIDiMz0M/hqdefault.jpg" alt="" loading="lazy"><i class="pl"></i></div><p class="vt">Mrs. Universe on the FRedX stage</p><p class="vw">Amber Uhler</p></div>
 </div><button class="arr r" data-rail="rail2" aria-label="Scroll forward">›</button></div>
 <p class="more"><a class="btn ghost" href="https://www.youtube.com/playlist?list=PLWB2CxjnPxcsxGbf-C6f8AV9wCY9w_pM8" target="_blank" rel="noopener">Every FRedX talk</a><a class="btn ghost" href="https://www.youtube.com/@FredXbyForbesRiley" target="_blank" rel="noopener">The FRedX channel</a></p>
 </div>
@@ -372,7 +370,7 @@ body{padding-bottom:0}
 <div class="dayp" id="dayp">
 <div class="dp" data-p="1"><div class="mos"><img class="big" src="img/fredx/d1-a.webp" alt="The FRedX training room, every hand up" loading="lazy"><img src="img/fredx/d1-b.webp" alt="" loading="lazy" style="object-position:center top"><img src="img/fredx/d1-c.webp" alt="" loading="lazy"></div><div class="tx"><p class="when">Thursday, January 28</p><h3>Coached by Forbes.</h3><p class="lbl">Morning</p><ul><li>Forbes’ speaker training, live in the room</li><li>The Pitch Like a Pro formula</li></ul><p class="lbl">Afternoon</p><ul><li>Forbes on your message, line by line</li><li>Makenna: closing from stage</li><li>Rehearsal on the real stage</li></ul><p class="lbl">Included</p><ul><li>Catered lunch, workbook, swag bag and tee</li></ul></div></div>
 <div class="dp" data-p="2"><div class="mos"><img class="big" src="img/fredx/d2-a.webp" alt="The three-camera wall filming a FRedX talk" loading="lazy"><img src="img/fredx/d2-b.webp" alt="" loading="lazy"><div class="vc" data-id="SeFZwqM_HN4"><div class="th"><img src="https://i.ytimg.com/vi/SeFZwqM_HN4/hqdefault.jpg" alt="The We Are the World finale" loading="lazy"><i class="pl"></i></div></div></div><div class="tx"><p class="when">Friday, January 29</p><h3>You take the stage.</h3><p class="lbl">Day</p><ul><li>Your five minutes, live to the room and the world</li><li>Three cameras, photographed on stage</li><li>Coached by Forbes right after</li><li>Pitch inside Forbes’ private Mastermind</li></ul><p class="lbl">Night</p><ul><li>Black-tie award ceremony</li><li>The Lip Sync Extravaganza</li></ul><p class="lbl">After</p><ul><li>Your edit, published on two YouTube channels</li></ul></div></div>
-<div class="dp" data-p="3"><div class="mos"><img class="big" src="img/fredx/d3-c.webp" alt="Cameras and lights on a speaker in the studio" loading="lazy"><img src="img/fredx/d3-a.webp" alt="" loading="lazy" style="object-position:center top"><img src="img/fredx/d3-b.webp" alt="" loading="lazy" style="object-position:center top"></div><div class="tx"><p class="when">Saturday, January 30</p><h3>The shoot.</h3><p class="lbl">Studio</p><ul><li>Professional makeup artist</li><li>Branding shoot with Joshua Self</li><li>Your on-camera testimonial</li><li>The group photo</li></ul><p class="lbl">After</p><ul><li>Your photos and your edited talk, delivered</li></ul></div></div>
+<div class="dp" data-p="3"><div class="mos"><img class="big" src="img/fredx/d3-c.webp" alt="Cameras and lights on a speaker in the studio" loading="lazy"><img src="img/fredx/g33.webp" alt="A camera on a speaker under the studio lights" loading="lazy"><img src="img/fredx/backdrop-stage.webp" alt="The lit FRedX stage" loading="lazy"></div><div class="tx"><p class="when">Saturday, January 30</p><h3>The shoot.</h3><p class="lbl">Studio</p><ul><li>Professional makeup artist</li><li>Branding shoot with Joshua Self</li><li>Your on-camera testimonial</li><li>The group photo</li></ul><p class="lbl">After</p><ul><li>Your photos and your edited talk, delivered</li></ul></div></div>
 </div>
 </div>
 </section>

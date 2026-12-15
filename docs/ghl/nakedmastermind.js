@@ -29,4 +29,5 @@
   return `<figure class="q${big?' big':''}"><p>${esc(t)}</p><footer><i style="--c:${cols[i%cols.length]}">${esc(ini)}</i>${esc(n)}<em>${src}</em></footer></figure>`;
  }).join('');
 
+ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();location.href='https://levelupwithforbes.com/nakedmastermind'});
 }

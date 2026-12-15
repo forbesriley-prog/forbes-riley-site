@@ -121,8 +121,14 @@ h2.title .script{font-size:1.15em}
   <div class="card" id="seat">
    <h2>New Year, New You!</h2>
    <p class="tag"><b>Time to strip away</b> those old habits and uncover the real you!</p>
-   <ul class="facts"><li><b>When</b>Wednesday, Jan 13 · 8–9pm EST</li><li><b>Where</b>Live on Zoom</li><li><b>Dress code</b>Naked from the chest up</li></ul>
-   <a class="btn" href="https://levelupwithforbes.com/nakedmastermind">CLICK HERE TO SECURE YOUR TICKET</a>
+   <!-- Sign-up form: the page builder connects this to the CRM (GoHighLevel). Until then, submitting opens the real sign-up page. -->
+   <form id="f" action="https://levelupwithforbes.com/nakedmastermind" method="get">
+    <div><label for="n">Full Name *</label><input id="n" name="full_name" type="text" autocomplete="name" placeholder="Your Full Name Here...." required></div>
+    <div><label for="e">Email Address *</label><input id="e" name="email" type="email" autocomplete="email" placeholder="Your Email Address Here..." required></div>
+    <div><label for="p">Phone Number *</label><input id="p" name="phone" type="tel" autocomplete="tel" placeholder="Your Phone Number Here..." required></div>
+    <div class="tc"><input id="t" type="checkbox" required><label for="t">I agree to the <a href="https://www.crushitoncamerawithforbes.com/policies1590548019659">Terms of Service</a>, and to receiving SMS updates and emails about class and other special offers.</label></div>
+    <button class="btn" type="submit">CLICK HERE TO SECURE YOUR TICKET</button>
+   </form>
   </div>
  </div>
 </header>
@@ -160,7 +166,7 @@ h2.title .script{font-size:1.15em}
 <div class="final">
  <div class="wrap">
   <img src="img/nakedmastermind/logo.png" alt="">
-  <a class="btn" href="https://levelupwithforbes.com/nakedmastermind">Click Here To Secure Your Seat To Naked Mastermind!<small>You are not going to want to miss out on the fun...</small></a>
+  <a class="btn" href="#seat">Click Here To Secure Your Seat To Naked Mastermind!<small>You are not going to want to miss out on the fun...</small></a>
  </div>
 </div>
 
@@ -200,6 +206,7 @@ h2.title .script{font-size:1.15em}
   return `<figure class="q${big?' big':''}"><p>${esc(t)}</p><footer><i style="--c:${cols[i%cols.length]}">${esc(ini)}</i>${esc(n)}<em>${src}</em></footer></figure>`;
  }).join('');
 
+ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();location.href='https://levelupwithforbes.com/nakedmastermind'});
 }
 </script>
 </body>

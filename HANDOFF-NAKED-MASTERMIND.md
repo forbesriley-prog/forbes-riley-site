@@ -10,22 +10,22 @@ Brand rules: `marketing/FORBES-RILEY-BRAND-BRIEF.md` and https://site.forbesrile
 Improve the current page; don't reinvent it. Same layout, same words. The vibe is the neon stage (dark purple, pink and blue spotlights, glossy floor) with the new Naked Mastermind logo.
 
 ## What is on the page, top to bottom
-1. Hero on the neon stage: the new logo with Forbes beside it (waist-up cutout fading into the floor), "Wednesday, Jan 13 at 8pm EST" + pink script "Join us!". On the right: "New Year, New You!", "Time to strip away those old habits and uncover the real you!", When / Where / Dress code, and "CLICK HERE TO SECURE YOUR TICKET".
+1. Hero on the neon stage: the new logo with Forbes beside it (waist-up cutout fading into the floor), "Wednesday, Jan 13 at 8pm EST" + pink script "Join us!". On the right: "New Year, New You!", "Time to strip away those old habits and uncover the real you!", the sign-up form (Full Name, Email Address, Phone Number, Terms checkbox) and "CLICK HERE TO SECURE YOUR TICKET".
 2. The Zoom gallery photo on a monitor beside the four perks (pink sparkles, same wording as the old page).
 3. "What our guests are saying": the 11 real guest comments from the old page's screenshots, word for word, as cards (name, Facebook or Zoom chat).
 4. FAQ with the "Your camera stops here" graphic beside it: Is it really naked? / When is Naked Mastermind? / Have more questions? (old page's wording).
-5. Final: logo on the stage floor + "Click Here To Secure Your Seat To Naked Mastermind! You are not going to want to miss out on the fun..."
+5. Final: logo on the stage floor + "Click Here To Secure Your Seat To Naked Mastermind! You are not going to want to miss out on the fun..." (scrolls up to the form).
 6. Footer: "Owned and operated by Forbes Riley Media, MJR Dominion llc. Copyright © 2026".
 
 ## Sign-ups
-The old page's form is a native page-builder form (no embed code), so this site page has no form. Both buttons go to https://levelupwithforbes.com/nakedmastermind so every sign-up still lands in the CRM.
+The form fields are on the page (Katrina, Dec 14: "just have the fields they will fix on their end"), but they're not connected to the CRM. The page builder connects them in GHL. On site.forbesrileyhq.com, submitting just opens https://levelupwithforbes.com/nakedmastermind (no details passed along), so nobody's sign-up silently disappears. The final button scrolls up to the form (`#seat`).
 
 ## GoHighLevel paste kit (for the page builder)
 Made with `python3 tools/make-ghl.py nakedmastermind "Naked Mastermind page"` (the tool now takes any page name; with no arguments it still builds Inner Circle from `dist/`).
 - `docs/ghl/nakedmastermind-full.html`: everything in one paste. Put it in ONE Custom JS/HTML element on a blank funnel step.
 - `docs/ghl/nakedmastermind-paste.html`: markup only; loads `nakedmastermind.css` and `nakedmastermind.js` from site.forbesrileyhq.com.
 - Images load from `https://site.forbesrileyhq.com/img/nakedmastermind/`, so don't move or rename them.
-- **In GHL:** add the existing sign-up form under the pasted block (or in place of the hero's facts list), then change the two button links from levelupwithforbes.com/nakedmastermind to that form (e.g. `#form`). Otherwise the buttons link back to the same page.
+- **In GHL:** connect the hero form (`<form id="f">`, fields `full_name`, `email`, `phone`, terms checkbox) to the Naked Mastermind sign-up, or swap it for the native GHL form element in the same spot. Also remove the one line in the script that sends a submit to levelupwithforbes.com/nakedmastermind.
 - Also fix the funnel step's browser tab title: it says "Naked Truth Masteremind".
 
 ## Still needs a human decision

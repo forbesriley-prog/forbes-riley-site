@@ -41,6 +41,8 @@ shutil.copytree(SRC / "img", OUT / "img")
 (OUT / "style.css").write_text(css)
 (OUT / "speak").mkdir(exist_ok=True)
 (OUT / "speak" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/speak.html"><title>Forbes Riley | Speaker</title><a href="/speak.html">Forbes Riley speaker page</a>')  # short address /speak
+(OUT / "nakedmastermind").mkdir(exist_ok=True)
+(OUT / "nakedmastermind" / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/nakedmastermind.html"><title>Naked Mastermind | Forbes Riley</title><a href="/nakedmastermind.html">Naked Mastermind</a>')  # short address /nakedmastermind
 import time as _t
 _v = str(int(_t.time()))[-6:]
 for extra in sorted((SRC / "standalone").glob("*.html")):  # self-contained pages (own head/nav)

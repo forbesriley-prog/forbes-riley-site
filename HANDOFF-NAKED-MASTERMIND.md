@@ -41,7 +41,7 @@ Made with `python3 tools/make-ghl.py nakedmastermind "Naked Mastermind page"` (t
 - `logo.png`: Katrina's new logo with its white background removed (macOS Vision subject cut, then every white letter face kept whole so MASTERMIND has no see-through patches). Original (white background) is from Katrina, Dec 14.
 - `forbes.png`: Forbes cut out of the old page's approved poster (`naked-mastermind-1-1.png`), cropped at the waist above the old gold lettering, faint haze cleared.
 - `stage.jpg`: Katrina's vibe stage photo, trimmed on the left so its printed sign doesn't show.
-- `zoom-grid.png`: the Zoom gallery monitor image from the old page.
+- `zoom-gallery.png`: the monitor image from the old page with the big waving Zoom gallery from Katrina (Dec 14) on its screen.
 - `camera-stops.webp`: "Your camera stops here" graphic from Katrina, Dec 14 (needs Forbes's OK, see above).
 - Mock with a working-looking form (for showing): https://claude.ai/artifact/XxadQR9zfk1UXcDUs59JHw; working copy in forbes-hq `naked-mastermind/`.
 

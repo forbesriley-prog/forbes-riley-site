@@ -1,0 +1,193 @@
+<!-- Naked Mastermind page for GoHighLevel. Paste this whole file into ONE Custom JS/HTML element on a blank funnel step. Images, styles and script load from site.forbesrileyhq.com. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0313;--card:#160725;--ink:#fbf4ff;--soft:#cbb8dc;--pink:#ff2fa8;--pink2:#ff63c2;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.note{background:#1d0730;color:var(--soft);font-size:13px;text-align:center;padding:7px 16px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border:0;cursor:pointer;font:700 17px Poppins,sans-serif;letter-spacing:.01em;color:#fff;text-decoration:none;text-align:center;
+ background:linear-gradient(180deg,#ff4cb6,#e01d8f);border-radius:14px;padding:14px 24px;min-height:58px;box-shadow:0 10px 30px rgba(255,47,168,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn small{font-weight:400;font-size:14px;opacity:.9}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.script{font-family:Yellowtail,cursive;font-weight:400;color:var(--pink2);text-shadow:0 0 18px rgba(255,47,168,.6)}
+
+/* hero: poster + form, same as the live page */
+.hero{position:relative;overflow:hidden;background:#0b0313 url(https://site.forbesrileyhq.com/img/nakedmastermind/stage.jpg) 50% 68%/cover no-repeat;padding:40px 0 64px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,3,19,.55),rgba(11,3,19,.1) 45%,rgba(11,3,19,.55))}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:40px;align-items:center}
+.poster{position:relative}
+.duo{display:flex;align-items:flex-end}
+.duo .logo{flex:0 0 57%;align-self:center;filter:drop-shadow(0 0 28px rgba(255,47,168,.35));position:relative;z-index:1}
+.duo .forbes{flex:1;margin-left:1%;margin-top:-30px;-webkit-mask:linear-gradient(180deg,#000 76%,transparent);mask:linear-gradient(180deg,#000 76%,transparent)}
+.date{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:6px}
+.date b{font-size:clamp(20px,2.3vw,28px);font-weight:700}
+.date .script{font-size:clamp(30px,3.4vw,44px)}
+.card{background:rgba(18,5,30,.86);border:1px solid rgba(255,99,194,.35);border-radius:24px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 50px rgba(255,47,168,.15);backdrop-filter:blur(8px)}
+.card h2{font-size:28px;font-weight:800;text-align:center}
+.card .tag{text-align:center;font-size:17px;color:var(--soft);margin:6px 0 20px}
+.card .tag b{color:var(--ink)}
+form{display:grid;gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:16px Poppins,sans-serif;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:0 16px;min-height:50px}
+input::placeholder{color:#9c88ad}
+input:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px rgba(255,47,168,.25)}
+.tc{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft)}
+.tc input{width:20px;height:20px;accent-color:var(--pink);flex:none;margin-top:1px}
+.tc label{font-weight:400;font-size:13px;margin:0}
+.facts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.facts li{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.facts b{color:var(--pink2);font-weight:600}
+.ok{display:none;text-align:center;padding:30px 0}
+.ok h3{font-size:30px;color:var(--pink2)}
+.ok p{color:var(--soft)}
+
+/* what to expect */
+section{padding:80px 0}
+h2.title{font-size:clamp(30px,4vw,44px);font-weight:800;text-align:center;margin-bottom:40px}
+h2.title .script{font-size:1.15em}
+.expect{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:48px}
+.perks{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.perks li{display:flex;gap:16px;align-items:flex-start;font-size:18px;line-height:1.45}
+.perks svg{flex:none;width:26px;height:26px;color:var(--pink2);margin-top:1px;filter:drop-shadow(0 0 6px rgba(255,47,168,.7))}
+.perks b{color:#fff}
+.perks span{color:var(--soft)}
+
+/* guest comments */
+.wall{columns:3 300px;column-gap:18px}
+.q{break-inside:avoid;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.q p{margin:0 0 12px;font-size:17px;line-height:1.45}
+.q.big p{font-size:20px;font-weight:600}
+.q footer{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.q i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px;color:#fff;background:var(--c)}
+.q em{font-style:normal;margin-left:auto;font-size:13px;opacity:.75}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.faqgrid img{width:100%;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 40px rgba(255,47,168,.2)}
+.faq{min-width:0}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--pink2);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .a{color:var(--soft);padding:0 0 20px}
+.faq .a p{margin:0 0 10px}
+
+.final{position:relative;padding:90px 0 100px;background:#0b0313 url(https://site.forbesrileyhq.com/img/nakedmastermind/stage.jpg) 50% 78%/cover}
+.final::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),rgba(11,3,19,.3) 45%,rgba(11,3,19,.5))}
+.final .wrap{position:relative;max-width:760px;text-align:center}
+.final img{width:min(70%,320px);margin:0 auto 28px}
+.final .btn{font-size:20px;min-height:76px}
+.foot{background:#06010b;color:var(--soft);font-size:13px;text-align:center;padding:28px 20px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:8px}
+
+@media(max-width:960px){
+ .hero{padding:28px 0 48px;background-position:60% 40%}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+ .poster{max-width:600px;margin:0 auto;width:100%}
+ .date{justify-content:center}
+ .expect{grid-template-columns:minmax(0,1fr);padding:28px}
+ .faqgrid{grid-template-columns:minmax(0,1fr)}.faqgrid img{max-width:420px;margin:0 auto}
+}
+@media(max-width:520px){.wrap{padding:0 16px}.card{padding:22px 18px}section{padding:60px 0}.perks li{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="poster">
+   <div class="duo">
+    <h1 class="logo"><img src="https://site.forbesrileyhq.com/img/nakedmastermind/logo.png" alt="Naked Mastermind" width="1000" height="740"></h1>
+    <img class="forbes" src="https://site.forbesrileyhq.com/img/nakedmastermind/forbes.png" alt="Forbes Riley in a sequined gown and fur wrap, raising a glass" width="312" height="325">
+   </div>
+   <div class="date"><b>Wednesday, Jan 13 at 8pm EST</b><span class="script">Join us!</span></div>
+  </div>
+
+  <div class="card" id="seat">
+   <h2>New Year, New You!</h2>
+   <p class="tag"><b>Time to strip away</b> those old habits and uncover the real you!</p>
+   <ul class="facts"><li><b>When</b>Wednesday, Jan 13 · 8–9pm EST</li><li><b>Where</b>Live on Zoom</li><li><b>Dress code</b>Naked from the chest up</li></ul>
+   <a class="btn" href="https://levelupwithforbes.com/nakedmastermind">CLICK HERE TO SECURE YOUR TICKET</a>
+  </div>
+ </div>
+</header>
+
+<section>
+ <div class="wrap">
+  <div class="expect">
+   <img src="https://site.forbesrileyhq.com/img/nakedmastermind/zoom-grid.png" alt="A Zoom gallery of smiling guests at a past Naked Truth session, shown on a computer screen" width="1306" height="1108">
+   <ul class="perks" id="perks"></ul>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <h2 class="title">What our guests are <span class="script">saying</span></h2>
+  <div class="wall" id="wall"></div>
+ </div>
+</section>
+
+<section style="padding-top:20px">
+ <div class="wrap">
+  <h2 class="title">Frequently Asked Questions</h2>
+  <div class="faqgrid">
+   <img src="https://site.forbesrileyhq.com/img/nakedmastermind/camera-stops.webp" alt="Smiling host shown bare-shouldered, with a gold band across the chest reading: Your camera stops here" width="1080" height="1080">
+  <div class="faq">
+   <details open><summary>Is it really naked?</summary><div class="a"><p><b>YES! And no...</b></p><p>Attendees at the Naked Mastermind will only be naked from the chest up, so no real nudity. All that we are showing is collar bone area and up, nothing else! For women, we recommend you wear a tube top and men go with no shirt.</p><p>This is an illusion we have the opportunity to take advantage of with Zoom, so let's have fun with it!</p></div></details>
+   <details><summary>When is Naked Mastermind?</summary><div class="a"><p>Wednesday, January 13th 2027 @ 8pm – 9pm EST</p></div></details>
+   <details><summary>Have more questions?</summary><div class="a"><p>If you have additional questions about our upcoming Naked Mastermind, please reach out to us via email at support@TeamForbesRiley.com</p><p>We look forward to assisting you!</p></div></details>
+  </div>
+  </div>
+ </div>
+</section>
+
+<div class="final">
+ <div class="wrap">
+  <img src="https://site.forbesrileyhq.com/img/nakedmastermind/logo.png" alt="">
+  <a class="btn" href="https://levelupwithforbes.com/nakedmastermind">Click Here To Secure Your Seat To Naked Mastermind!<small>You are not going to want to miss out on the fun...</small></a>
+ </div>
+</div>
+
+<div class="foot">
+ Owned and operated by Forbes Riley Media, MJR Dominion llc. Copyright © 2026
+</div>
+<script>
+{
+ const spark='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>';
+ const perks=[
+  '<b>Engaging discussions</b> <span>and idea-sharing with like-minded folks.</span>',
+  '<span>A relaxed atmosphere where</span> <b>creativity knows NO boundaries.</b>',
+  '<span>Plenty of</span> <b>laughter and inspiration.</b>',
+  '<b>No judgement,</b> <span>just good vibes!</span>'
+ ];
+ document.getElementById('perks').innerHTML=perks.map(p=>`<li>${spark}<div>${p}</div></li>`).join('');
+
+ // the guest comments shown as screenshots on the live page, word for word
+ const quotes=[
+  ['Phyllis Pieri','That was so much fun! Thanks for the opportunity to have the fun of the naked truth!','Facebook',1],
+  ['Lucie Rosa-Stagi','Thank you Forbes for your valuable time and wisdom.','Zoom chat',1],
+  ['Mary Travers-Bober','It was so fun!! As is every mastermind just naked!! Lol','Facebook',1],
+  ['Louistas Nyuyse','This was hilarious 😆 thanks 😊','Facebook',0],
+  ['Nika Redding','Beautiful session','Zoom chat',0],
+  ['Lauri Hebert','Thank you Forbes!!!','Zoom chat',0],
+  ['Daniella Reena Platt','So fun!','Facebook',0],
+  ['Maranan Soriente G-Lyn','Love this 💙💯','Facebook',0],
+  ['Angelica Benavides','It was fun!','Facebook',0],
+  ['Lynn Chittick','Too great','Facebook',0],
+  ['Gilda Ramirez','Thanks Forbes','Zoom chat',0]
+ ];
+ const cols=['#ff2fa8','#9d4bff','#4f7dff','#e0732a','#1fa67a'];
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.getElementById('wall').innerHTML=quotes.map(([n,t,src,big],i)=>{
+  const ini=n.split(' ').map(w=>w[0]).slice(0,2).join('');
+  return `<figure class="q${big?' big':''}"><p>${esc(t)}</p><footer><i style="--c:${cols[i%cols.length]}">${esc(ini)}</i>${esc(n)}<em>${src}</em></footer></figure>`;
+ }).join('');
+
+}
+</script>

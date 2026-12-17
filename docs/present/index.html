@@ -167,18 +167,18 @@ async function zoom(b,i,fx,fy){const u=await pic(b,i).catch(()=>'');if(!u)return
 const unzoom=()=>{$('#zoom').hidden=$('#zx').hidden=true};$('#zoom').onclick=$('#zx').onclick=unzoom;
 addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b){bk=b.dataset.book;go('read');if('front' in b.dataset)jump(0)}});
 /* listen: 1 sound file a page, and it turns the pages by itself */
-let SEEN=[],AP=0,on=false,nextU=null,aurl='';const AT=BOOKS.au.at,A=$('#aud'),PLAY='<svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><rect x="4.500" y="3" width="5.500" height="18" rx="1.500"/><rect x="14" y="3" width="5.500" height="18" rx="1.500"/></svg>',AL=Object.keys(AT).map(Number),after=n=>AL.find(p=>p>n)||0,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
+let SEEN=[],AP=0,on=false,nextU=null,aurl='',getting=false;const AT=BOOKS.au.at,A=$('#aud'),PLAY='<svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500A1 1 0 0 0 6 3.500z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><rect x="4.500" y="3" width="5.500" height="18" rx="1.500"/><rect x="14" y="3" width="5.500" height="18" rx="1.500"/></svg>',AL=Object.keys(AT).map(Number),after=n=>AL.find(p=>p>n)||0,SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
 const sound=async p=>URL.createObjectURL(new Blob([(await packOf('au',AT[p]))[p]],{type:'audio/mp4'}));
 const face=()=>{$('#lsb').innerHTML=on?PAUSE:PLAY;$('#lsb').setAttribute('aria-label',on?'Stop reading':'Listen');try{navigator.mediaSession.playbackState=on?'playing':'paused'}catch{}};face();
 const ready2=p=>{const n=after(p);nextU=null;if(n)sound(n).then(u=>{if(AP==p)nextU={p:n,u};else URL.revokeObjectURL(u)}).catch(()=>{})};
-function start2(p,u){if(aurl)URL.revokeObjectURL(aurl);aurl=u;AP=p;A.src=u;A.play().catch(()=>hush());try{navigator.mediaSession.metadata=new MediaMetadata({title:'Page '+p,artist:'Forbes Riley',album:'Pitch Secrets for Network Marketers'})}catch{}if(!SEEN.includes(p)&&view=='read'&&!busy)jump(p);ready2(p)}
-async function listen(p){on=true;face();AP=p;try{const u=await sound(p);if(!on||AP!=p)return URL.revokeObjectURL(u);start2(p,u)}catch{hush();$('#pn').textContent='Open this on wifi 1 time first'}}
-function hush(){on=false;A.pause();face()}
+function start2(p,u){getting=false;if(aurl)URL.revokeObjectURL(aurl);aurl=u;AP=p;A.src=u;A.play().catch(()=>hush());try{navigator.mediaSession.metadata=new MediaMetadata({title:'Page '+p,artist:'Forbes Riley',album:'Pitch Secrets for Network Marketers'})}catch{}if(!SEEN.includes(p)&&view=='read'&&!busy)jump(p);ready2(p)}
+async function listen(p){on=true;getting=true;face();AP=p;try{const u=await sound(p);if(!on||AP!=p)return URL.revokeObjectURL(u);start2(p,u)}catch{hush();$('#pn').textContent='Open this on wifi 1 time first'}}
+function hush(){on=getting=false;A.pause();face()}
 function play2(){if(on)return hush();if(AP&&SEEN.includes(AP)&&aurl&&A.src==aurl&&!A.ended){on=true;face();A.play().catch(()=>hush());return}A.src=SIL;A.play().catch(()=>{});const p=SEEN.find(x=>AT[x]!=null)||after(SEEN.length?Math.max(...SEEN):cur);if(p)listen(p)}
 /* she turned the page while it was reading: read that one */
 function follow(){if(!on||bk!='nm'||!SEEN.length||SEEN.includes(AP))return;const p=SEEN.find(x=>AT[x]!=null);if(p){A.pause();listen(p)}}
 A.onended=()=>{if(!on||A.src==SIL)return;const n=after(AP);if(!n)return hush();if(nextU&&nextU.p==n){const u=nextU.u;nextU=null;start2(n,u)}else listen(n)};
-A.onpause=()=>{if(on&&!A.ended&&A.src==aurl)setTimeout(()=>{if(on&&A.paused&&!A.ended&&A.src==aurl){on=false;face()}},400)};
+A.onpause=()=>{if(on&&!A.ended&&A.src==aurl)setTimeout(()=>{if(on&&!getting&&A.paused&&!A.ended&&A.src==aurl){on=false;face()}},400)};
 $('#lsb').onclick=play2;$('#lis').onclick=()=>{bk='nm';go('read');howOff();LS.s('how-nm',0);if(!on)play2()};
 try{navigator.mediaSession.setActionHandler('play',()=>{if(!on)play2()});navigator.mediaSession.setActionHandler('pause',hush);navigator.mediaSession.setActionHandler('nexttrack',()=>{const n=after(AP);if(n)listen(n)});navigator.mediaSession.setActionHandler('previoustrack',()=>{const b=AL.filter(p=>p<AP).pop();if(b)listen(b)})}catch{}
 /* how-to cards: each shows by itself the first time, and "How to" brings it back */

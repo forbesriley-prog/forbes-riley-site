@@ -2,7 +2,7 @@
 
 Live: https://site.forbesrileyhq.com/nakedmastermind (short address; the page is `/nakedmastermind.html`)
 Replaces: https://levelupwithforbes.com/nakedmastermind (the page builder asked for changes on Dec 14)
-Event: Wednesday, January 13, 2027, 8–9pm EST, live on Zoom.
+Event: Wednesday, January 13, 2027, 7–8pm EST, live on Zoom.
 Source: `src/standalone/nakedmastermind.html` (one self-contained file: CSS, HTML, JS); images in `src/img/nakedmastermind/`. Build with `python3 build.py`, copy `dist` to `docs`, commit, push to `main`. GitHub Pages serves `docs`. Takes 1-3 minutes to go live.
 Brand rules: `marketing/FORBES-RILEY-BRAND-BRIEF.md` and https://site.forbesrileyhq.com/brand.html
 
@@ -10,7 +10,7 @@ Brand rules: `marketing/FORBES-RILEY-BRAND-BRIEF.md` and https://site.forbesrile
 Improve the current page; don't reinvent it. Same layout, same words. The vibe is the neon stage (dark purple, pink and blue spotlights, glossy floor) with the new Naked Mastermind logo.
 
 ## What is on the page, top to bottom
-1. Hero on the neon stage: the new logo with Forbes beside it (waist-up cutout fading into the floor), "Wednesday, Jan 13 at 8pm EST" + pink script "Join us!". On the right: "New Year, New You!", "Time to strip away those old habits and uncover the real you!", the sign-up form (Full Name, Email Address, Phone Number, Terms checkbox) and "CLICK HERE TO SECURE YOUR TICKET".
+1. Hero on the neon stage: the new logo with Forbes beside it (waist-up cutout fading into the floor), "Wednesday, Jan 13 at 7pm EST" + pink script "Join us!". On the right: "New Year, New You!", "Time to strip away those old habits and uncover the real you!", the sign-up form (Full Name, Email Address, Phone Number, Terms checkbox) and "CLICK HERE TO SECURE YOUR TICKET".
 2. The Zoom gallery photo on a monitor beside the four perks (pink sparkles, same wording as the old page).
 3. "What our guests are saying": the 11 real guest comments from the old page's screenshots, word for word, as cards (name, Facebook or Zoom chat).
 4. FAQ with the "Your camera stops here" graphic beside it: Is it really naked? / When is Naked Mastermind? / Have more questions? (old page's wording).

@@ -59,7 +59,7 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(120% 90
   <div class="bar"><button id="prev" aria-label="Back a page">‹</button><input type="range" id="slide" min="0" value="0" aria-label="Go to page"><span id="num"></span><button id="next" aria-label="Next page">›</button></div>
 </div>
 <script>
-const PACKS=["c-a65f27ef09.bin","p00-8b612ec8f9.bin","p01-8cfc968757.bin","p02-7bbbf17e60.bin","p03-209f1a9463.bin","p04-0da00ce581.bin","p05-7fabc7227c.bin","p06-8a692613a0.bin","p07-96375bc62f.bin","p08-531c3af54e.bin","p09-b6d1920c66.bin"], BASE=new URL('./',location.href).pathname, API=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:3100/api/fts':'https://forbesrileyhq.com/api/fts';
+const PACKS=["c-a65f27ef09.bin","p00-8b612ec8f9.bin","p01-8cfc968757.bin","p02-7bbbf17e60.bin","p03-209f1a9463.bin","p04-0da00ce581.bin","p05-7fabc7227c.bin","p06-8a692613a0.bin","p07-96375bc62f.bin","p08-531c3af54e.bin","p09-466eba6aba.bin"], BASE=new URL('./',location.href).pathname, API=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:3100/api/fts':'https://forbesrileyhq.com/api/fts';
 const MAP={}, U=p=>MAP[p]||p, enc=new TextEncoder(), msg=t=>document.getElementById('msg').textContent=t;
 async function unpackAll(k){
   const K=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('book:'+k)),'AES-GCM',false,['decrypt']); let done=0;

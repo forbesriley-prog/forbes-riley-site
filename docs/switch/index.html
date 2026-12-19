@@ -59,7 +59,7 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(120% 90
   <div class="bar"><button id="prev" aria-label="Back a page">‹</button><input type="range" id="slide" min="0" value="0" aria-label="Go to page"><span id="num"></span><button id="next" aria-label="Next page">›</button></div>
 </div>
 <script>
-const PACKS=["c-a65f27ef09.bin","p00-8b612ec8f9.bin","p01-8cfc968757.bin","p02-7bbbf17e60.bin","p03-209f1a9463.bin","p04-0da00ce581.bin","p05-7fabc7227c.bin","p06-8a692613a0.bin","p07-96375bc62f.bin","p08-531c3af54e.bin","p09-19a4baa61b.bin"], BASE=new URL('./',location.href).pathname, API=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:3100/api/fts':'https://forbesrileyhq.com/api/fts';
+const PACKS=["c-a65f27ef09.bin","p00-8b612ec8f9.bin","p01-8cfc968757.bin","p02-7bbbf17e60.bin","p03-209f1a9463.bin","p04-0da00ce581.bin","p05-7fabc7227c.bin","p06-8a692613a0.bin","p07-96375bc62f.bin","p08-531c3af54e.bin","p09-b6d1920c66.bin"], BASE=new URL('./',location.href).pathname, API=/^(localhost|127\.)/.test(location.hostname)?'http://localhost:3100/api/fts':'https://forbesrileyhq.com/api/fts';
 const MAP={}, U=p=>MAP[p]||p, enc=new TextEncoder(), msg=t=>document.getElementById('msg').textContent=t;
 async function unpackAll(k){
   const K=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('book:'+k)),'AES-GCM',false,['decrypt']); let done=0;
@@ -81,7 +81,7 @@ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const p=docu
 addEventListener('DOMContentLoaded',()=>{const k=localStorage.getItem('fts-key');if(k){msg('Opening…');enter(k)}else document.getElementById('pw').focus()});
 
 function boot(){
-const N=109, P=['pages/p000.webp','pages/inside.webp']; for(let i=1;i<=N;i++)P.push('pages/p'+String(i).padStart(3,'0')+'.webp'); P.push('pages/back.webp'); P.forEach((p,i)=>P[i]=U(p));
+const N=110, P=['pages/p000.webp','pages/inside.webp']; for(let i=1;i<=N;i++)P.push('pages/p'+String(i).padStart(3,'0')+'.webp'); P.push('pages/back.webp'); P.forEach((p,i)=>P[i]=U(p));
 const book=document.getElementById('book'), num=document.getElementById('num'), slide=document.getElementById('slide');
 let two=false, at=+localStorage.getItem('fts-page')||0, busy=false, L, R;
 const url=i=>i>=0&&i<P.length?`url(${P[i]})`:'none';
